@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>XXL Smashburger Date Night — VIP Gutschein</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Anton, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0A0A0A',
+                        anthracite: '#141210',
+                        surface: '#1A1714',
+                        cheddar: '#F59E0B',
+                        ember: '#D94E1F',
+                        cream: '#F5EFE6',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==========================================================================
+           BASE & IPHONE 15 PRO FULL-BLEED VIEWPORT (NO CHROME / NO TOP NAV)
+           ========================================================================== */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background-color: #050505;
+            color: #F5EFE6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100dvh;
+        }
+
+        /* Smartphone Full-Viewport auf Mobile, realistischer iPhone 15 Pro Rahmen auf Desktop */
+        .iphone-shell {
+            width: 100%;
+            max-width: 393px;
+            height: 100dvh;
+            background-color: #0A0A0A;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 520px) {
+            body {
+                padding: 24px 0;
+                background: #050505;
+            }
+            .iphone-shell {
+                height: 852px;
+                border-radius: 52px;
+                border: 9px solid #262422;
+                box-shadow:
+                    0 0 0 2px #11100E,
+                    0 38px 95px rgba(0, 0, 0, 0.94);
+            }
+        }
+
+        /* Subtile, ruhige Papier-Körnung ohne nervöse Hintergrund-Partikel */
+        .butcher-grain {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* ==========================================================================
+           PHASE 1: FULLSCREEN SCRATCH-OFF CANVAS OVERLAY
+           ========================================================================== */
+        #scratch-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 50;
+            touch-action: none;
+            cursor: crosshair;
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        #scratch-layer.revealed {
+            opacity: 0;
+            transform: scale(1.08);
+            pointer-events: none;
+        }
+
+        #scratch-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Animierter Finger-Hint über dem Rubbellos */
+        .scratch-hint-pill {
+            position: absolute;
+            bottom: calc(env(safe-area-inset-bottom, 20px) + 34px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 55;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        @keyframes fingerGlide {
+            0%, 100% { transform: translateX(-14px) rotate(-8deg); }
+            50% { transform: translateX(14px) rotate(8deg); }
+        }
+
+        .finger-icon-anim {
+            animation: fingerGlide 1.5s ease-in-out infinite;
+        }
+
+        /* ==========================================================================
+           PHASE 2: FLOATING CUTOUT SMASHBURGER & CAST-IRON SMASH PRESS
+           ========================================================================== */
+        @keyframes cameraShake {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+            15% { transform: translate3d(-7px, 6px, 0) rotate(-1.2deg); }
+            30% { transform: translate3d(8px, -5px, 0) rotate(1.1deg); }
+            45% { transform: translate3d(-6px, -4px, 0) rotate(-0.8deg); }
+            60% { transform: translate3d(5px, 5px, 0) rotate(0.7deg); }
+            75% { transform: translate3d(-3px, 2px, 0) rotate(-0.3deg); }
+        }
+
+        .shake-active {
+            animation: cameraShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        .burger-stage {
+            position: relative;
+            width: 320px;
+            height: 295px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.18s ease-out;
+        }
+
+        @keyframes burgerFloat {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-9px) rotate(1.2deg); }
+        }
+
+        .burger-float-wrap {
+            width: 300px;
+            height: 280px;
+            animation: burgerFloat 4.4s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .burger-float-wrap.squashed {
+            animation: none;
+            transform: scaleX(1.24) scaleY(0.68) translateY(22px);
+        }
+
+        .cutout-burger-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            mix-blend-mode: lighten;
+            filter: contrast(1.06) saturate(1.12);
+        }
+
+        .burger-floor-shadow {
+            position: absolute;
+            bottom: 8px;
+            width: 195px;
+            height: 22px;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.96) 0%, rgba(217, 78, 31, 0.18) 45%, transparent 75%);
+            border-radius: 50%;
+            filter: blur(5px);
+        }
+
+        /* Gusseisen-Presse Overlay (saust beim Smash von oben herab) */
+        .cast-iron-press {
+            position: absolute;
+            top: -170px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 210px;
+            z-index: 35;
+            pointer-events: none;
+            opacity: 0;
+            transition: top 0.17s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.12s ease;
+        }
+
+        .cast-iron-press.slam {
+            top: 46px;
+            opacity: 1;
+        }
+
+        /* Hitzering-Explosion beim Aufprall */
+        @keyframes heatShockwave {
+            0% {
+                transform: translate(-50%, -50%) scale(0.25);
+                opacity: 0.95;
+                border-width: 6px;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2.4);
+                opacity: 0;
+                border-width: 1px;
+            }
+        }
+
+        .heat-ring {
+            position: absolute;
+            top: 56%;
+            left: 50%;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid #F59E0B;
+            box-shadow: 0 0 28px #D94E1F, inset 0 0 20px #F59E0B;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 30;
+        }
+
+        .heat-ring.explode {
+            animation: heatShockwave 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Physischer Gusseisen-Button */
+        .smash-btn {
+            background: linear-gradient(180deg, #24211E 0%, #141210 100%);
+            border: 1.5px solid rgba(245, 158, 11, 0.45);
+            box-shadow:
+                0 10px 0 #050505,
+                0 16px 32px rgba(0, 0, 0, 0.85),
+                inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            transition: transform 0.09s ease, box-shadow 0.09s ease, border-color 0.2s ease;
+        }
+
+        .smash-btn:active,
+        .smash-btn.pressed {
+            transform: translateY(7px);
+            box-shadow:
+                0 3px 0 #050505,
+                0 6px 14px rgba(217, 78, 31, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            border-color: #F59E0B;
+        }
+
+        /* ==========================================================================
+           PHASE 3: PHYSICAL 3D SWIPEABLE CARD DECK
+           ========================================================================== */
+        .deck-stage {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+            padding: 4px 20px;
+        }
+
+        .benefit-card {
+            position: absolute;
+            width: calc(100% - 48px);
+            max-width: 345px;
+            height: 530px;
+            background: #141210;
+            border: 1px solid rgba(245, 239, 230, 0.12);
+            border-top-color: rgba(245, 158, 11, 0.32);
+            border-radius: 26px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 28px 56px rgba(0, 0, 0, 0.9);
+            transform-origin: 50% 94%;
+            will-change: transform, opacity;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        .benefit-card:active {
+            cursor: grabbing;
+        }
+
+        .swipe-stamp-badge {
+            position: absolute;
+            top: 18px;
+            right: 16px;
+            z-index: 30;
+            padding: 4px 12px;
+            border: 2px solid #F59E0B;
+            color: #F59E0B;
+            background: rgba(10, 10, 10, 0.9);
+            font-family: 'Anton', sans-serif;
+            font-size: 18px;
+            letter-spacing: 0.08em;
+            border-radius: 6px;
+            transform: rotate(9deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           PHASE 4: FINAL PERFORATED GOLD-BLACK VIP PASS
+           ========================================================================== */
+        @keyframes ticketReveal {
+            0% { opacity: 0; transform: translateY(28px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .ticket-entrance {
+            animation: ticketReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .pass-scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;
+            padding-top: calc(env(safe-area-inset-top, 28px) + 52px);
+            padding-bottom: calc(env(safe-area-inset-bottom, 24px) + 32px);
+        }
+        .pass-scroll-area::-webkit-scrollbar {
+            display: none;
+        }
+
+        .perforation-seam {
+            position: relative;
+            height: 24px;
+            display: flex;
+            align-items: center;
+        }
+        .perforation-seam::before,
+        .perforation-seam::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #0A0A0A;
+            top: 1px;
+        }
+        .perforation-seam::before { left: -11px; }
+        .perforation-seam::after { right: -11px; }
+
+        .chip-btn {
+            transition: all 0.16s ease;
+        }
+        .chip-btn.selected {
+            background: #F59E0B;
+            color: #0A0A0A;
+            border-color: #F59E0B;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+        }
+        .perforation-seam::before { left: -11px; }
+        .perforation-seam::after { right: -11px; }
+
+        .chip-btn {
+            transition: all 0.16s ease;
+        }
+        .chip-btn.selected {
+            background: #E89B2D;
+            color: #090807;
+            border-color: #E89B2D;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(232, 155, 45, 0.25);
+        }
+
+        .date-chip.selected {
+            background: #D94E1F;
+            color: #F5EFE6;
+            border-color: #D94E1F;
+            font-weight: 700;
+        }
+
+        /* Toast Feedback */
+        .toast-banner {
+            position: absolute;
+            bottom: calc(env(safe-area-inset-bottom, 16px) + 18px);
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            z-index: 70;
+            background: #1A1714;
+            border: 1px solid #F59E0B;
+            color: #F5EFE6;
+            padding: 10px 18px;
+            border-radius: 9999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            white-space: nowrap;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.85);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        .toast-banner.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="iphone-shell" id="app-shell">
+        <!-- Subtile, ruhige Papier-Körnung -->
+        <div class="butcher-grain"></div>
+
+        <!-- ================================================================== -->
+        <!-- PHASE 1: RUBBELLOS-STARTSEITE (NUR TITEL & HAND-SYMBOL)            -->
+        <!-- ================================================================== -->
+        <div id="scratch-layer" aria-label="Rubbellos-Folie zum Freirubbeln">
+            <canvas id="scratch-canvas"></canvas>
+
+            <!-- Nur das reine Finger-Symbol unten ohne Text -->
+            <div id="scratch-hint" class="scratch-hint-pill">
+                <div class="w-12 h-12 rounded-full bg-obsidian/90 border border-cheddar/40 flex items-center justify-center shadow-2xl">
+                    <span class="finger-icon-anim text-cheddar inline-flex">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path>
+                            <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path>
+                            <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path>
+                            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================================== -->
+        <!-- PHASE 2: FREIGESTELLTER DOUBLE-SMASHBURGER & SMASH-PRESSE          -->
+        <!-- ================================================================== -->
+        <section id="phase-hero" class="relative z-20 flex-1 flex flex-col justify-between px-7"
+                 style="padding-top: calc(env(safe-area-inset-top, 32px) + 64px); padding-bottom: calc(env(safe-area-inset-bottom, 24px) + 36px);">
+
+            <!-- Hauptüberschrift mit grosszügigem Abstand zum oberen Rand und lockerem Zeilenabstand -->
+            <div class="space-y-1.5">
+                <h1 class="font-display text-[44px] leading-[1.03] tracking-wide uppercase text-cream">
+                    GUTSCHEIN<br>
+                    XXL SMASH<br>
+                    <span class="text-cheddar">BURGER</span> DATE<br>
+                    NIGHT
+                </h1>
+            </div>
+
+            <!-- Schwebender Double-Smashburger + Gusseisen-Presse Overlay -->
+            <div class="my-auto flex flex-col items-center justify-center relative py-4">
+                <!-- Hitzering-Explosion -->
+                <div id="heat-ring" class="heat-ring"></div>
+
+                <!-- Animierte Gusseisen-Smash-Presse (SVG) -->
+                <div id="cast-iron-press" class="cast-iron-press" aria-hidden="true">
+                    <svg viewBox="0 0 220 130" class="w-full h-auto drop-shadow-[0_22px_24px_rgba(0,0,0,0.95)]">
+                        <!-- Holz-/Stahlgriff -->
+                        <rect x="64" y="12" width="92" height="18" rx="9" fill="#5C3A21" stroke="#24150B" stroke-width="2"/>
+                        <rect x="68" y="15" width="84" height="5" rx="2.5" fill="#7D5233" opacity="0.65"/>
+                        <!-- Griff-Stützen -->
+                        <path d="M74 30 L74 78 L86 78 L86 30 Z" fill="#2B2927"/>
+                        <path d="M134 30 L134 78 L146 78 L146 30 Z" fill="#2B2927"/>
+                        <!-- Schwere Gusseisen-Platte -->
+                        <rect x="14" y="76" width="192" height="24" rx="5" fill="url(#ironGrad)" stroke="#3D3935" stroke-width="2"/>
+                        <rect x="18" y="79" width="184" height="4" rx="2" fill="#5A5550" opacity="0.5"/>
+                        <!-- Gravur -->
+                        <text x="110" y="92" text-anchor="middle" fill="#F59E0B" font-family="monospace" font-size="9" font-weight="bold" letter-spacing="3">HEAVY CAST IRON</text>
+                        <defs>
+                            <linearGradient id="ironGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#35322F"/>
+                                <stop offset="50%" stop-color="#1E1C1A"/>
+                                <stop offset="100%" stop-color="#0E0D0C"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <!-- Freigestellter Double-Smashburger (nahtlos auf tiefschwarzem Hintergrund) -->
+                <div class="burger-stage" id="burger-tilt-stage">
+                    <div class="burger-floor-shadow"></div>
+                    <div class="burger-float-wrap" id="burger-float-wrap">
+                        <img src="./startseite%20burger.png"
+                             onerror="this.src='https://placehold.co/600x600/0A0A0A/F59E0B?text=XXL+SMASHBURGER'"
+                             alt="Saftiger Double Smashburger mit geschmolzenem Cheddar"
+                             class="cutout-burger-img">
+                    </div>
+                </div>
+            </div>
+            <!-- Minimalistischer "SMASH IT!" Button mit grosszügigem Padding -->
+            <div>
+                <button id="smash-trigger-btn" type="button"
+                    class="smash-btn w-full py-4.5 px-6 rounded-2xl flex items-center justify-between text-left group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-cheddar text-obsidian flex items-center justify-center shrink-0 shadow-inner">
+                            <!-- Smash-Presse Icon -->
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 5h8"></path>
+                                <path d="M12 5v8"></path>
+                                <rect x="3" y="13" width="18" height="4" rx="1.2"></rect>
+                                <path d="M2 20h20"></path>
+                            </svg>
+                        </div>
+                        <span class="font-display text-[28px] tracking-wider uppercase text-cream leading-none">
+                            SMASH IT!
+                        </span>
+                    </div>
+                    <span class="font-mono text-xl text-cheddar font-bold">↓</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- PHASE 3: PHYSISCHER 3D-KARTENSTAPEL (OHNE OBERE NAVIGATION)        -->
+        <!-- ================================================================== -->
+        <section id="phase-deck" class="hidden relative z-20 flex-1 flex flex-col justify-between"
+                 style="padding-top: calc(env(safe-area-inset-top, 32px) + 56px); padding-bottom: calc(env(safe-area-inset-bottom, 24px) + 32px);">
+
+            <!-- 3D Kartenstapel Arena mit luftigem Whitespace -->
+            <div class="deck-stage" id="deck-stage">
+                <!-- Karten werden hier dynamisch gestapelt -->
+            </div>
+
+            <!-- Segment-Balken & Nächste-Karte-Button -->
+            <div class="px-7 pt-5 space-y-4">
+                <div class="grid grid-cols-5 gap-2" id="deck-segments">
+                    <div class="h-[3px] rounded-full bg-cheddar transition-all duration-300"></div>
+                    <div class="h-[3px] rounded-full bg-white/15 transition-all duration-300"></div>
+                    <div class="h-[3px] rounded-full bg-white/15 transition-all duration-300"></div>
+                    <div class="h-[3px] rounded-full bg-white/15 transition-all duration-300"></div>
+                    <div class="h-[3px] rounded-full bg-white/15 transition-all duration-300"></div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button id="deck-prev-btn" type="button" disabled
+                        class="px-4 py-4 rounded-2xl bg-anthracite border border-white/10 font-mono text-xs uppercase text-cream/60 disabled:opacity-25 active:scale-95 transition"
+                        aria-label="Vorherige Karte">
+                        ←
+                    </button>
+                    <button id="deck-next-btn" type="button"
+                        class="flex-1 py-4 px-5 rounded-2xl bg-cream text-obsidian font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 active:scale-95 transition">
+                        <span id="deck-next-text">NÄCHSTE KARTE</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- PHASE 4: FINALES PERFORIERTES VIP-TICKET & WUNSCHLISTE             -->
+        <!-- ================================================================== -->
+        <section id="phase-ticket" class="hidden relative z-20 pass-scroll-area px-6 space-y-5">
+            <div class="ticket-entrance rounded-3xl bg-anthracite border border-cheddar/35 overflow-hidden shadow-2xl">
+
+                <!-- Gold-Schwarzer VIP-Pass Header mit modernem Spacing -->
+                <div class="bg-gradient-to-r from-cheddar via-[#F6AD2B] to-cheddar text-obsidian px-6 py-6">
+                    <h2 class="font-display text-[26px] tracking-wide uppercase leading-[1.06]">
+                        GUTSCHEIN<br>
+                        XXL SMASH BURGER<br>
+                        DATE NIGHT
+                    </h2>
+                    <p class="text-[12px] font-semibold opacity-85 mt-2.5">
+                        Einlösbar an einem Abend deiner Wahl. Guten Appetit!
+                    </p>
+                </div>
+
+                <!-- Alle 5 inkludierten Leistungen mit luftigem Zeilenabstand -->
+                <div class="p-6 pb-4 space-y-3">
+                    <div class="flex items-baseline justify-between gap-4 py-2 border-b border-white/[0.08] text-xs">
+                        <span class="font-mono text-[10px] text-cheddar">01</span>
+                        <span class="font-semibold text-cream text-right">All-you-can-smash Hackfleisch vom Metzger</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 py-2 border-b border-white/[0.08] text-xs">
+                        <span class="font-mono text-[10px] text-cheddar">02</span>
+                        <span class="font-semibold text-cream text-right">Fluffige Buns nach deiner Wahl</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 py-2 border-b border-white/[0.08] text-xs">
+                        <span class="font-mono text-[10px] text-cheddar">03</span>
+                        <span class="font-semibold text-cheddar text-right">Maximaler Cheddar (kein Geizen!)</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 py-2 border-b border-white/[0.08] text-xs">
+                        <span class="font-mono text-[10px] text-cheddar">04</span>
+                        <span class="font-semibold text-cream text-right">Toppings & Saucen ohne Limit</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 py-2 text-xs">
+                        <span class="font-mono text-[10px] text-cheddar">05</span>
+                        <span class="font-semibold text-cream text-right">Chefkoch-Assistenz & kompletter Abwasch</span>
+                    </div>
+                </div>
+
+                <!-- Perforierte Abriss-Kante -->
+                <div class="perforation-seam">
+                    <div class="w-full border-t border-dashed border-cheddar/30 mx-5"></div>
+                </div>
+
+                <!-- Interaktive Favoriten & Terminwahl -->
+                <div class="p-6 pt-3 space-y-5">
+                    <div>
+                        <span class="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-cheddar block mb-3">
+                            DEINE FAVORITEN ANKLICKEN:
+                        </span>
+                        <div class="flex flex-wrap gap-2" id="toppings-selector">
+                            <button type="button" class="chip-btn selected px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Potato Rolls">Potato Rolls</button>
+                            <button type="button" class="chip-btn px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Brioche Buns">Brioche Buns</button>
+                            <button type="button" class="chip-btn selected px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Extra Cheddar">Extra Cheddar</button>
+                            <button type="button" class="chip-btn selected px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Crispy Bacon">Crispy Bacon</button>
+                            <button type="button" class="chip-btn selected px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Karamellisierte Zwiebeln">Karamellisierte Zwiebeln</button>
+                            <button type="button" class="chip-btn px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Jalapeños">Jalapeños</button>
+                            <button type="button" class="chip-btn selected px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Trüffel-Mayo">Trüffel-Mayo</button>
+                            <button type="button" class="chip-btn selected px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Homemade Smash-Sauce">Homemade Smash-Sauce</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-cream/65 block mb-2.5">
+                            DEIN WUNSCHTERMIN:
+                        </span>
+                        <div class="grid grid-cols-3 gap-2" id="date-selector">
+                            <button type="button" class="date-chip selected py-2.5 px-2 rounded-xl bg-obsidian border border-white/15 text-[10.5px] text-cream/85 text-center leading-snug" data-date="Dieses Wochenende">
+                                Dieses<br>Wochenende
+                            </button>
+                            <button type="button" class="date-chip py-2.5 px-2 rounded-xl bg-obsidian border border-white/15 text-[10.5px] text-cream/85 text-center leading-snug" data-date="Nächsten Freitag">
+                                Nächsten<br>Freitag
+                            </button>
+                            <button type="button" class="date-chip py-2.5 px-2 rounded-xl bg-obsidian border border-white/15 text-[10.5px] text-cream/85 text-center leading-snug" data-date="Spontan nach Feierabend">
+                                Spontan nach<br>Feierabend
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Barcode-Footer -->
+                    <div class="pt-1 flex items-center justify-between opacity-60">
+                        <div class="flex gap-[2px] h-4 items-end">
+                            <span class="w-[2px] h-4 bg-cream"></span>
+                            <span class="w-[1px] h-3 bg-cream"></span>
+                            <span class="w-[3px] h-4 bg-cream"></span>
+                            <span class="w-[1px] h-4 bg-cream"></span>
+                            <span class="w-[2px] h-2.5 bg-cream"></span>
+                            <span class="w-[3px] h-4 bg-cream"></span>
+                            <span class="w-[1px] h-3 bg-cream"></span>
+                            <span class="w-[2px] h-4 bg-cream"></span>
+                            <span class="w-[3px] h-3.5 bg-cream"></span>
+                            <span class="w-[2px] h-4 bg-cream"></span>
+                        </div>
+                        <span class="font-mono text-[9.5px] tracking-widest text-cream/70">VALID FOR 2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Action Button -->
+            <div class="space-y-2.5">
+                <a id="whatsapp-share-btn" href="#" target="_blank" rel="noopener noreferrer"
+                    class="w-full py-4 px-5 rounded-2xl bg-[#25D366] text-obsidian font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2.5 shadow-[0_12px_28px_rgba(37,211,102,0.28)] active:scale-95 transition">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    </svg>
+                    <span>Bestellung via WhatsApp schicken</span>
+                </a>
+
+                <!-- Dezenter Reset-Link ganz unten -->
+                <div class="pt-1 flex items-center justify-center gap-4">
+                    <button id="copy-order-btn" type="button"
+                        class="font-mono text-[10px] tracking-wider uppercase text-cream/45 hover:text-cheddar transition py-1">
+                        Text kopieren
+                    </button>
+                    <span class="text-white/15">•</span>
+                    <button id="reset-all-btn" type="button"
+                        class="font-mono text-[10px] tracking-wider uppercase text-cream/45 hover:text-cheddar transition py-1">
+                        Rubbellos nochmal erleben ↺
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toast Bestätigung -->
+        <div id="toast-banner" class="toast-banner">Bestellung in Zwischenablage kopiert ✓</div>
+    </div>
+
+    <script>
+        // 1. DIE 5 GUTSCHEIN-KARTEN (EXAKTER INHALT AUS OPTION 1 + LOKALE BILDER IM ORDNER BURGERSITE)
+        const BENEFITS_CARDS = [
+            {
+                num: '01',
+                stamp: '100% BEEF',
+                kicker: 'FRISCH VOM METZGER',
+                title: 'ALL-YOU-CAN-SMASH HACKFLEISCH',
+                desc: 'Beste Qualität vom Metzger – so viel du smashen willst.',
+                image: './allyoucan%20eat.jpg',
+                fit: 'object-cover',
+                fallback: 'https://placehold.co/800x600/141210/E89B2D?text=01+ALL-YOU-CAN-SMASH+HACKFLEISCH'
+            },
+            {
+                num: '02',
+                stamp: 'BUTTER TOASTED',
+                kicker: 'GOLD-BRAUN ANGERÖSTET',
+                title: 'FLUFFIGE BUNS',
+                desc: 'Brioche oder Potato Rolls – komplett nach deiner Wahl.',
+                image: './brioche%20buns.png',
+                fit: 'object-cover',
+                fallback: 'https://placehold.co/800x600/141210/E89B2D?text=02+FLUFFIGE+BUNS'
+            },
+            {
+                num: '03',
+                stamp: 'EXTRA MELTY',
+                kicker: 'MAXIMALER CHEESE-PULL',
+                title: 'MAXIMALER CHEDDAR',
+                desc: 'Kein Geizen beim Käse! Doppelter, dreifacher Melt.',
+                image: './cheese.png',
+                fit: 'object-contain p-5',
+                fallback: 'https://placehold.co/800x600/141210/E89B2D?text=03+MAXIMALER+CHEDDAR'
+            },
+            {
+                num: '04',
+                stamp: 'NO LIMITS',
+                kicker: 'ALLES WAS DU WILLST',
+                title: 'TOPPINGS & SAUCEN OHNE LIMIT',
+                desc: 'Speck, Jalapeños, Zwiebeln, Trüffel-Mayo – du entscheidest.',
+                image: './Saucen%20und%20Toppings.png',
+                fit: 'object-contain p-5',
+                fallback: 'https://placehold.co/800x600/141210/E89B2D?text=04+TOPPINGS+%26+SAUCEN'
+            },
+            {
+                num: '05',
+                stamp: 'VIP SERVICE',
+                kicker: 'RUNDUM-SORGLOS-PAKET',
+                title: 'CHEFKOCH-ASSISTENZ & ABWASCH',
+                desc: 'Ich schnipple, reiche an und übernehme danach die komplette Küche.',
+                image: './helper.JPG',
+                fit: 'object-cover object-top',
+                fallback: 'https://placehold.co/800x600/141210/E89B2D?text=05+CHEFKOCH-ASSISTENZ+%26+ABWASCH'
+            }
+        ];
+
+        const appState = {
+            isScratchRevealed: false,
+            currentCardIndex: 0,
+            selectedToppings: [
+                'Potato Rolls',
+                'Extra Cheddar',
+                'Crispy Bacon',
+                'Karamellisierte Zwiebeln',
+                'Trüffel-Mayo',
+                'Homemade Smash-Sauce'
+            ],
+            selectedDate: 'Dieses Wochenende'
+        };
+
+        // ============================================================================
+        // 2. SELBSTGEBAUTE WEB AUDIO API SOUND-ENGINE (ZERO EXTERNAL AUDIO FILES)
+        // ============================================================================
+        class SmashAudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.noiseBuffer = null;
+                this.lastScratchSoundTime = 0;
+            }
+
+            unlock() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    this.ctx = new AudioCtx();
+                    this.createNoiseBuffer();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            }
+
+            createNoiseBuffer() {
+                if (!this.ctx) return;
+                const bufferSize = this.ctx.sampleRate * 2;
+                this.noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = this.noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+            }
+
+            // 1) Rubbel-Sound: Gefiltertes Rauschen beim Kratzen über die Folie
+            playScratch() {
+                this.unlock();
+                if (!this.ctx || !this.noiseBuffer) return;
+                const now = this.ctx.currentTime;
+                if (now - this.lastScratchSoundTime < 0.045) return;
+                this.lastScratchSoundTime = now;
+
+                const src = this.ctx.createBufferSource();
+                src.buffer = this.noiseBuffer;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(2200 + Math.random() * 900, now);
+                filter.Q.setValueAtTime(2.4, now);
+
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.11, now + 0.01);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+
+                src.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                src.start(now, Math.random() * 1.5, 0.07);
+            }
+
+            // 2) Enthüllungs-Bass-Drop + warmer Akkord beim Auflösen des Rubbelloses
+            playRevealDrop() {
+                this.unlock();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+
+                // Tiefer Sub-Bass Drop
+                const subOsc = this.ctx.createOscillator();
+                const subGain = this.ctx.createGain();
+                subOsc.type = 'sine';
+                subOsc.frequency.setValueAtTime(115, now);
+                subOsc.frequency.exponentialRampToValueAtTime(38, now + 0.75);
+
+                subGain.gain.setValueAtTime(0.001, now);
+                subGain.gain.linearRampToValueAtTime(0.32, now + 0.04);
+                subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+
+                subOsc.connect(subGain);
+                subGain.connect(this.ctx.destination);
+                subOsc.start(now);
+                subOsc.stop(now + 0.9);
+
+                // Warmer Synth-Akkord (D-Moll9 / Fmaj7 Wärme)
+                const freqs = [146.83, 220.0, 261.63, 329.63];
+                freqs.forEach((f, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const filter = this.ctx.createBiquadFilter();
+                    const gain = this.ctx.createGain();
+
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(f, now + idx * 0.03);
+
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(1100, now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(0.065, now + 0.12);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.35);
+
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(now + idx * 0.025);
+                    osc.stop(now + 1.4);
+                });
+            }
+
+            // 3) Smash-Zisch-Sound (Sizzle) + dumpfer Gusseisen-Aufprall
+            playSmashSizzle() {
+                this.unlock();
+                if (!this.ctx || !this.noiseBuffer) return;
+                const now = this.ctx.currentTime;
+
+                // Schwerer Gusseisen-Aufprall (Thud)
+                const impactOsc = this.ctx.createOscillator();
+                const impactGain = this.ctx.createGain();
+                impactOsc.type = 'sine';
+                impactOsc.frequency.setValueAtTime(150, now);
+                impactOsc.frequency.exponentialRampToValueAtTime(32, now + 0.24);
+
+                impactGain.gain.setValueAtTime(0.45, now);
+                impactGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+                impactOsc.connect(impactGain);
+                impactGain.connect(this.ctx.destination);
+                impactOsc.start(now);
+                impactOsc.stop(now + 0.3);
+
+                // Metallisches Klingen der Gusseisen-Platte
+                const metalOsc = this.ctx.createOscillator();
+                const metalGain = this.ctx.createGain();
+                metalOsc.type = 'square';
+                metalOsc.frequency.setValueAtTime(420, now);
+                metalOsc.frequency.exponentialRampToValueAtTime(190, now + 0.09);
+                metalGain.gain.setValueAtTime(0.08, now);
+                metalGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                metalOsc.connect(metalGain);
+                metalGain.connect(this.ctx.destination);
+                metalOsc.start(now);
+                metalOsc.stop(now + 0.11);
+
+                // Intensives Grill-Zischen (Sizzle Noise)
+                const sizzleSrc = this.ctx.createBufferSource();
+                sizzleSrc.buffer = this.noiseBuffer;
+
+                const highpass = this.ctx.createBiquadFilter();
+                highpass.type = 'highpass';
+                highpass.frequency.setValueAtTime(2800, now);
+
+                const bandpass = this.ctx.createBiquadFilter();
+                bandpass.type = 'bandpass';
+                bandpass.frequency.setValueAtTime(5200, now);
+                bandpass.Q.setValueAtTime(0.8, now);
+
+                const sizzleGain = this.ctx.createGain();
+                sizzleGain.gain.setValueAtTime(0.001, now);
+                sizzleGain.gain.linearRampToValueAtTime(0.28, now + 0.05);
+                sizzleGain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+
+                sizzleSrc.connect(highpass);
+                highpass.connect(bandpass);
+                bandpass.connect(sizzleGain);
+                sizzleGain.connect(this.ctx.destination);
+
+                sizzleSrc.start(now, 0, 1.5);
+            }
+
+            // 4) Karten-Wisch- & Stempel-Sound
+            playCardSwipe() {
+                this.unlock();
+                if (!this.ctx || !this.noiseBuffer) return;
+                const now = this.ctx.currentTime;
+
+                // Papier-Swish
+                const swishSrc = this.ctx.createBufferSource();
+                swishSrc.buffer = this.noiseBuffer;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(750, now);
+                filter.frequency.exponentialRampToValueAtTime(1850, now + 0.14);
+                filter.Q.setValueAtTime(1.1, now);
+
+                const swishGain = this.ctx.createGain();
+                swishGain.gain.setValueAtTime(0.001, now);
+                swishGain.gain.linearRampToValueAtTime(0.16, now + 0.03);
+                swishGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+                swishSrc.connect(filter);
+                filter.connect(swishGain);
+                swishGain.connect(this.ctx.destination);
+                swishSrc.start(now, 0.2, 0.2);
+
+                // Satter Stempel-Thud
+                const thudOsc = this.ctx.createOscillator();
+                const thudGain = this.ctx.createGain();
+                thudOsc.type = 'sine';
+                thudOsc.frequency.setValueAtTime(110, now + 0.04);
+                thudOsc.frequency.exponentialRampToValueAtTime(45, now + 0.14);
+
+                thudGain.gain.setValueAtTime(0.22, now + 0.04);
+                thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+                thudOsc.connect(thudGain);
+                thudGain.connect(this.ctx.destination);
+                thudOsc.start(now + 0.04);
+                thudOsc.stop(now + 0.17);
+            }
+
+            // 5) Kurze edle Ticket-Fanfare
+            playTicketFanfare() {
+                this.unlock();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const notes = [293.66, 369.99, 440.0, 587.33]; // D-Dur / Gold-Akkord
+
+                notes.forEach((freq, idx) => {
+                    const start = now + idx * 0.065;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, start);
+
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.linearRampToValueAtTime(0.11, start + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.85);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(start);
+                    osc.stop(start + 0.9);
+                });
+            }
+
+            playTap() {
+                this.unlock();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(320, now);
+                osc.frequency.exponentialRampToValueAtTime(120, now + 0.045);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.055);
+            }
+        }
+
+        const audio = new SmashAudioEngine();
+
+        // Automatische Audio-Aktivierung beim allerersten Pointer-/Touch-Event
+        window.addEventListener('pointerdown', () => audio.unlock(), { passive: true });
+
+        const appShell = document.getElementById('app-shell');
+
+        // ============================================================================
+        // 3. PHASE 1: RUBBELLOS-STARTSEITE (HTML5 CANVAS SCRATCH-OFF)
+        // ============================================================================
+        const scratchLayer = document.getElementById('scratch-layer');
+        const scratchCanvas = document.getElementById('scratch-canvas');
+        const scratchHint = document.getElementById('scratch-hint');
+        const scratchCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+
+        let isScratching = false;
+        let lastScratchPt = null;
+        let scratchMoveCount = 0;
+
+        function setupScratchCanvas() {
+            appState.isScratchRevealed = false;
+            scratchLayer.classList.remove('revealed');
+            scratchHint.style.opacity = '1';
+            scratchMoveCount = 0;
+
+            const rect = appShell.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            scratchCanvas.width = rect.width * dpr;
+            scratchCanvas.height = rect.height * dpr;
+            scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const w = rect.width;
+            const h = rect.height;
+
+            scratchCtx.globalCompositeOperation = 'source-over';
+
+            // 1) Dunkle, ruhige Rubbelfolie (#11100F bis #1B1917)
+            const foilGrad = scratchCtx.createLinearGradient(0, 0, w, h);
+            foilGrad.addColorStop(0, '#141312');
+            foilGrad.addColorStop(0.5, '#1D1B19');
+            foilGrad.addColorStop(1, '#0F0E0D');
+            scratchCtx.fillStyle = foilGrad;
+            scratchCtx.fillRect(0, 0, w, h);
+
+            // Feine gebürstete Metall-Linien
+            scratchCtx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
+            scratchCtx.lineWidth = 1;
+            for (let y = 0; y < h; y += 3) {
+                scratchCtx.beginPath();
+                scratchCtx.moveTo(0, y);
+                scratchCtx.lineTo(w, y);
+                scratchCtx.stroke();
+            }
+
+            // Dezenter Prägerahmen
+            scratchCtx.strokeStyle = 'rgba(245, 158, 11, 0.25)';
+            scratchCtx.lineWidth = 1.5;
+            scratchCtx.strokeRect(20, 20, w - 40, h - 40);
+
+            // 2) Eingeprägte Typografie auf der Rubbelfolie (einmalig, gross & zentriert)
+            scratchCtx.textAlign = 'center';
+
+            scratchCtx.fillStyle = '#F5EFE6';
+            scratchCtx.font = '400 50px "Anton", sans-serif';
+            scratchCtx.fillText('FÜR MEINEN', w / 2, h * 0.42);
+
+            scratchCtx.fillStyle = '#F59E0B';
+            scratchCtx.fillText('LIEBLINGS-', w / 2, h * 0.50);
+
+            scratchCtx.fillStyle = '#F5EFE6';
+            scratchCtx.fillText('BURGERMEISTER', w / 2, h * 0.58);
+        }
+
+        function scratchAtPoint(x, y) {
+            if (appState.isScratchRevealed) return;
+
+            scratchCtx.globalCompositeOperation = 'destination-out';
+
+            if (lastScratchPt) {
+                scratchCtx.lineWidth = 54;
+                scratchCtx.lineCap = 'round';
+                scratchCtx.lineJoin = 'round';
+                scratchCtx.beginPath();
+                scratchCtx.moveTo(lastScratchPt.x, lastScratchPt.y);
+                scratchCtx.lineTo(x, y);
+                scratchCtx.stroke();
+            }
+
+            // Ausgefranste Ränder für echtes Rubbellos-Gefühl
+            for (let i = 0; i < 6; i++) {
+                const offsetX = (Math.random() - 0.5) * 34;
+                const offsetY = (Math.random() - 0.5) * 34;
+                const radius = 12 + Math.random() * 18;
+                scratchCtx.beginPath();
+                scratchCtx.arc(x + offsetX, y + offsetY, radius, 0, Math.PI * 2);
+                scratchCtx.fill();
+            }
+
+            lastScratchPt = { x, y };
+            audio.playScratch();
+
+            scratchMoveCount++;
+            if (scratchMoveCount === 3) {
+                scratchHint.style.opacity = '0';
+            }
+
+            if (scratchMoveCount % 12 === 0) {
+                checkScratchPercentage();
+            }
+        }
+
+        function checkScratchPercentage() {
+            if (appState.isScratchRevealed) return;
+            const w = scratchCanvas.width;
+            const h = scratchCanvas.height;
+            const imgData = scratchCtx.getImageData(0, 0, w, h).data;
+
+            let transparentPixels = 0;
+            let sampledPixels = 0;
+            for (let i = 3; i < imgData.length; i += 128) {
+                sampledPixels++;
+                if (imgData[i] < 128) {
+                    transparentPixels++;
+                }
+            }
+
+            const ratio = transparentPixels / sampledPixels;
+            if (ratio >= 0.44) {
+                revealScratchLayer();
+            }
+        }
+
+        function revealScratchLayer() {
+            if (appState.isScratchRevealed) return;
+            appState.isScratchRevealed = true;
+            scratchLayer.classList.add('revealed');
+            audio.playRevealDrop();
+        }
+
+        scratchLayer.addEventListener('pointerdown', (e) => {
+            isScratching = true;
+            scratchLayer.setPointerCapture(e.pointerId);
+            const rect = scratchLayer.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            lastScratchPt = { x, y };
+            scratchAtPoint(x, y);
+        });
+
+        scratchLayer.addEventListener('pointermove', (e) => {
+            if (!isScratching) return;
+            const rect = scratchLayer.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            scratchAtPoint(x, y);
+        });
+
+        scratchLayer.addEventListener('pointerup', () => {
+            isScratching = false;
+            lastScratchPt = null;
+            checkScratchPercentage();
+        });
+
+        // ============================================================================
+        // 4. PHASE 2: FREIGESTELLTER DOUBLE-SMASHBURGER & GUSSEISEN-PRESSE
+        // ============================================================================
+        const phaseHero = document.getElementById('phase-hero');
+        const phaseDeck = document.getElementById('phase-deck');
+        const phaseTicket = document.getElementById('phase-ticket');
+
+        const burgerTiltStage = document.getElementById('burger-tilt-stage');
+        const burgerFloatWrap = document.getElementById('burger-float-wrap');
+        const castIronPress = document.getElementById('cast-iron-press');
+        const heatRing = document.getElementById('heat-ring');
+        const smashTriggerBtn = document.getElementById('smash-trigger-btn');
+
+        // Subtile 3D-Neigung des Burgers bei Touch-Bewegung
+        appShell.addEventListener('pointermove', (e) => {
+            if (phaseHero.classList.contains('hidden') || !appState.isScratchRevealed) return;
+            const rect = appShell.getBoundingClientRect();
+            const normX = (e.clientX - rect.left) / rect.width - 0.5;
+            const normY = (e.clientY - rect.top) / rect.height - 0.5;
+            burgerTiltStage.style.transform = `perspective(700px) rotateY(${normX * 14}deg) rotateX(${-normY * 12}deg) translate3d(${normX * 10}px, ${normY * 6}px, 0)`;
+        });
+
+        let isSmashing = false;
+        smashTriggerBtn.addEventListener('click', () => {
+            if (isSmashing) return;
+            isSmashing = true;
+            smashTriggerBtn.classList.add('pressed');
+
+            // 1) Gusseisen-Presse saust von oben herab
+            castIronPress.classList.add('slam');
+
+            setTimeout(() => {
+                // 2) Aufprall: Burger wird gesmasht, Camera-Shake, Hitzering & Zisch-Sound
+                burgerFloatWrap.classList.add('squashed');
+                appShell.classList.remove('shake-active');
+                void appShell.offsetWidth; // Reflow für Animation
+                appShell.classList.add('shake-active');
+
+                heatRing.classList.remove('explode');
+                void heatRing.offsetWidth;
+                heatRing.classList.add('explode');
+
+                audio.playSmashSizzle();
+            }, 145);
+
+            // 3) Übergang in den 3D-Kartenstapel (Phase 3)
+            setTimeout(() => {
+                phaseHero.style.opacity = '0';
+                phaseHero.style.transform = 'scale(0.95)';
+                phaseHero.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+
+                setTimeout(() => {
+                    phaseHero.classList.add('hidden');
+                    phaseDeck.classList.remove('hidden');
+                    renderCardDeck();
+                    isSmashing = false;
+                }, 320);
+            }, 820);
+        });
+
+        // ============================================================================
+        // 5. PHASE 3: PHYSISCHER 3D-KARTENSTAPEL (SWIPEABLE CARD DECK)
+        // ============================================================================
+        const deckStage = document.getElementById('deck-stage');
+        const deckSegments = document.getElementById('deck-segments').children;
+        const deckPrevBtn = document.getElementById('deck-prev-btn');
+        const deckNextBtn = document.getElementById('deck-next-btn');
+        const deckNextText = document.getElementById('deck-next-text');
+
+        function renderCardDeck() {
+            deckStage.innerHTML = '';
+
+            if (appState.currentCardIndex >= BENEFITS_CARDS.length) {
+                openFinalVipTicket();
+                return;
+            }
+
+            // Segment-Balken aktualisieren
+            for (let i = 0; i < deckSegments.length; i++) {
+                if (i <= appState.currentCardIndex) {
+                    deckSegments[i].classList.remove('bg-white/15');
+                    deckSegments[i].classList.add('bg-cheddar');
+                } else {
+                    deckSegments[i].classList.remove('bg-cheddar');
+                    deckSegments[i].classList.add('bg-white/15');
+                }
+            }
+
+            deckPrevBtn.disabled = appState.currentCardIndex === 0;
+            deckNextText.textContent = appState.currentCardIndex === BENEFITS_CARDS.length - 1
+                ? 'VIP-TICKET ÖFFNEN'
+                : 'NÄCHSTE KARTE';
+
+            // Maximal 3 gestapelte Karten gleichzeitig rendern
+            const visibleSlice = BENEFITS_CARDS.slice(appState.currentCardIndex, appState.currentCardIndex + 3);
+
+            visibleSlice.slice().reverse().forEach((item, revIdx) => {
+                const depth = visibleSlice.length - 1 - revIdx;
+                const card = document.createElement('article');
+                card.className = 'benefit-card';
+
+                const scale = 1 - depth * 0.045;
+                const translateY = depth * 14;
+                const tilt = depth === 0 ? 0 : (depth % 2 === 1 ? 2.4 : -2.2);
+
+                card.style.zIndex = 30 - depth;
+                card.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale}) rotate(${tilt}deg)`;
+                card.style.opacity = depth === 2 ? '0.58' : '1';
+                card.style.transition = 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+
+                card.innerHTML = `
+                    <div class="swipe-stamp-badge">CHECK ✓</div>
+
+                    <!-- Saftiges Food-Foto (56% der Kartenhöhe) -->
+                    <div class="relative h-[56%] w-full overflow-hidden bg-[#080706]">
+                        <img src="${item.image}"
+                             onerror="this.src='${item.fallback}'"
+                             alt="${item.title}"
+                             class="w-full h-full ${item.fit || 'object-cover'} pointer-events-none">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#141210] via-transparent to-transparent"></div>
+
+                        <!-- Karten-Nummer -->
+                        <div class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-obsidian/90 border border-white/15 font-mono text-xs font-bold text-cream">
+                            ${item.num} <span class="text-cream/45">/ 05</span>
+                        </div>
+
+                        <!-- Gestempelter Badge -->
+                        <div class="absolute bottom-2.5 left-4">
+                            <span class="px-2.5 py-1 rounded bg-cheddar text-obsidian font-mono text-[10px] font-bold tracking-wider uppercase shadow-md">
+                                ${item.stamp}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Karten-Text mit grosszügigem Padding und lockerem Zeilenabstand -->
+                    <div class="flex-1 p-6 pt-4 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-[28px] leading-[1.08] tracking-wide uppercase text-cream">
+                                ${item.title}
+                            </h3>
+                            <p class="text-[14px] leading-relaxed text-cream/80 mt-3">
+                                ${item.desc}
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/[0.08] flex items-center justify-end font-mono text-[10px]">
+                            <span class="text-cheddar font-bold tracking-wider">LINKS / RECHTS WISCHEN →</span>
+                        </div>
+                    </div>
+                `;
+
+                if (depth === 0) {
+                    bindCardSwipePhysics(card);
+                }
+
+                deckStage.appendChild(card);
+            });
+        }
+
+        function bindCardSwipePhysics(cardEl) {
+            let dragging = false;
+            let startX = 0;
+            let startY = 0;
+            let dx = 0;
+            let dy = 0;
+            const stampBadge = cardEl.querySelector('.swipe-stamp-badge');
+
+            cardEl.addEventListener('pointerdown', (e) => {
+                dragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                dx = 0;
+                dy = 0;
+                cardEl.setPointerCapture(e.pointerId);
+                cardEl.style.transition = 'none';
+            });
+
+            cardEl.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                dx = e.clientX - startX;
+                dy = (e.clientY - startY) * 0.35;
+                const rot = dx * 0.058;
+
+                cardEl.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rot}deg)`;
+
+                const progress = Math.min(1, Math.abs(dx) / 80);
+                stampBadge.style.opacity = progress;
+                stampBadge.textContent = dx < 0 ? 'NEXT →' : 'CHECK ✓';
+            });
+
+            cardEl.addEventListener('pointerup', () => {
+                if (!dragging) return;
+                dragging = false;
+
+                if (Math.abs(dx) > 78) {
+                    const dir = dx > 0 ? 1 : -1;
+                    flingCardAway(cardEl, dir);
+                } else {
+                    cardEl.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)';
+                    cardEl.style.transform = 'translate3d(0, 0, 0) scale(1) rotate(0deg)';
+                    stampBadge.style.opacity = '0';
+                }
+            });
+        }
+
+        function flingCardAway(cardEl, direction = -1) {
+            audio.playCardSwipe();
+            cardEl.style.transition = 'transform 0.36s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.3s ease';
+            cardEl.style.transform = `translate3d(${direction * 470}px, 38px, 0) rotate(${direction * 22}deg)`;
+            cardEl.style.opacity = '0';
+
+            setTimeout(() => {
+                appState.currentCardIndex++;
+                renderCardDeck();
+            }, 210);
+        }
+
+        deckNextBtn.addEventListener('click', () => {
+            const topCard = deckStage.querySelector('.benefit-card:last-child');
+            if (topCard) {
+                flingCardAway(topCard, -1);
+            }
+        });
+
+        deckPrevBtn.addEventListener('click', () => {
+            if (appState.currentCardIndex > 0) {
+                audio.playTap();
+                appState.currentCardIndex--;
+                renderCardDeck();
+            }
+        });
+
+        // ============================================================================
+        // 6. PHASE 4: FINALES VIP-TICKET & WHATSAPP-BESTELLUNG
+        // ============================================================================
+        function openFinalVipTicket() {
+            audio.playTicketFanfare();
+            phaseDeck.classList.add('hidden');
+            phaseTicket.classList.remove('hidden');
+            syncWhatsAppUrl();
+        }
+
+        // Toppings Chips umschalten
+        document.querySelectorAll('#toppings-selector .chip-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                audio.playTap();
+                const val = btn.dataset.item;
+                btn.classList.toggle('selected');
+                if (btn.classList.contains('selected')) {
+                    if (!appState.selectedToppings.includes(val)) {
+                        appState.selectedToppings.push(val);
+                    }
+                } else {
+                    appState.selectedToppings = appState.selectedToppings.filter(t => t !== val);
+                }
+                syncWhatsAppUrl();
+            });
+        });
+
+        // Termin Chips (Single-Select)
+        document.querySelectorAll('#date-selector .date-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                audio.playTap();
+                document.querySelectorAll('#date-selector .date-chip').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                appState.selectedDate = btn.dataset.date;
+                syncWhatsAppUrl();
+            });
+        });
+
+        function buildWhatsAppMessage() {
+            const favs = appState.selectedToppings.length > 0
+                ? appState.selectedToppings.join(', ')
+                : 'Alles ohne Limit!';
+
+            return `🍔🔥 ALL-ACCESS SMASH PASS EINGELÖST!\n\n` +
+                   `Hey! Ich löse meinen Weihnachts-Gutschein für unsere XXL Smashburger Date Night ein:\n` +
+                   `• Wunschtermin: ${appState.selectedDate}\n` +
+                   `• Fleisch: All-you-can-smash Hackfleisch vom Metzger\n` +
+                   `• Meine Favoriten: ${favs}\n` +
+                   `• Inklusive: Chefkoch-Assistenz & kompletter Abwasch durch dich 😎\n\n` +
+                   `Wann ziehen wir los zum Einkaufen?`;
+        }
+
+        function syncWhatsAppUrl() {
+            const encoded = encodeURIComponent(buildWhatsAppMessage());
+            document.getElementById('whatsapp-share-btn').href = `https://wa.me/?text=${encoded}`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-banner');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2400);
+        }
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Bestellung in Zwischenablage kopiert ✓');
+            } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        document.getElementById('copy-order-btn').addEventListener('click', () => {
+            audio.playTap();
+            copyTextFallback(buildWhatsAppMessage());
+        });
+
+        document.getElementById('whatsapp-share-btn').addEventListener('click', () => {
+            audio.playTap();
+            copyTextFallback(buildWhatsAppMessage());
+        });
+
+        // Reset-Link ganz unten: Rubbellos nochmal erleben
+        document.getElementById('reset-all-btn').addEventListener('click', () => {
+            audio.playTap();
+            appState.currentCardIndex = 0;
+
+            phaseTicket.classList.add('hidden');
+            phaseDeck.classList.add('hidden');
+            phaseHero.classList.remove('hidden');
+            phaseHero.style.opacity = '1';
+            phaseHero.style.transform = 'scale(1)';
+
+            castIronPress.classList.remove('slam');
+            burgerFloatWrap.classList.remove('squashed');
+
+            setupScratchCanvas();
+        });
+
+        // ============================================================================
+        // 8. INITIALIZATION ON WINDOW LOAD & RESIZE
+        // ============================================================================
+        // 7. INITIALIZATION ON WINDOW LOAD & RESIZE
+        // ============================================================================
+        window.addEventListener('load', () => {
+            setupScratchCanvas();
+        });
+
+        window.addEventListener('resize', () => {
+            if (!appState.isScratchRevealed) {
+                setupScratchCanvas();
+            }
+        });
+    </script>
+</body>
+</html>
