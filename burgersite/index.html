@@ -464,9 +464,9 @@
             <!-- Hauptüberschrift mit grosszügigem Abstand zum oberen Rand und lockerem Zeilenabstand -->
             <div class="space-y-1.5">
                 <h1 class="font-display text-[44px] leading-[1.03] tracking-wide uppercase text-cream">
-                    GUTSCHEIN<br>
+                    <span class="text-cheddar text-[52px] leading-[0.98] block mb-1">GUTSCHEIN</span>
                     XXL SMASH<br>
-                    <span class="text-cheddar">BURGER</span> DATE<br>
+                    BURGER DATE<br>
                     NIGHT
                 </h1>
             </div>
@@ -511,20 +511,20 @@
                     </div>
                 </div>
             </div>
-            <!-- Minimalistischer "SMASH IT!" Button mit grosszügigem Padding -->
+            <!-- Minimalistischer "SMASH IT!" Button mit goldenem Icon ohne Hintergrundbox -->
             <div>
                 <button id="smash-trigger-btn" type="button"
-                    class="smash-btn w-full py-4.5 px-6 rounded-2xl flex items-center justify-between text-left group">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-cheddar text-obsidian flex items-center justify-center shrink-0 shadow-inner">
-                            <!-- Smash-Presse Icon -->
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    class="smash-btn w-full py-4 px-6 rounded-2xl flex items-center justify-between text-left group">
+                    <div class="flex items-center gap-3.5">
+                        <span class="text-cheddar flex items-center justify-center shrink-0">
+                            <!-- Smash-Presse Icon direkt in Gold -->
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M8 5h8"></path>
                                 <path d="M12 5v8"></path>
                                 <rect x="3" y="13" width="18" height="4" rx="1.2"></rect>
                                 <path d="M2 20h20"></path>
                             </svg>
-                        </div>
+                        </span>
                         <span class="font-display text-[28px] tracking-wider uppercase text-cream leading-none">
                             SMASH IT!
                         </span>
@@ -1093,7 +1093,7 @@
             scratchCtx.fillStyle = '#F59E0B';
             scratchCtx.fillText('LIEBLINGS-', w / 2, h * 0.50);
 
-            scratchCtx.fillStyle = '#F5EFE6';
+            scratchCtx.fillStyle = '#F59E0B';
             scratchCtx.fillText('BURGERMEISTER', w / 2, h * 0.58);
         }
 
@@ -1322,14 +1322,11 @@
                     </div>
 
                     <!-- Karten-Text mit grosszügigem Padding und lockerem Zeilenabstand -->
-                    <div class="flex-1 p-6 pt-4 flex flex-col justify-between">
+                    <div class="flex-1 p-6 pt-5 flex flex-col justify-between">
                         <div>
-                            <h3 class="font-display text-[28px] leading-[1.08] tracking-wide uppercase text-cream">
+                            <h3 class="font-display text-[30px] leading-[1.08] tracking-wide uppercase text-cream">
                                 ${item.title}
                             </h3>
-                            <p class="text-[14px] leading-relaxed text-cream/80 mt-3">
-                                ${item.desc}
-                            </p>
                         </div>
 
                         <div class="pt-3 border-t border-white/[0.08] flex items-center justify-end font-mono text-[10px]">
