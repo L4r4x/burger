@@ -1064,16 +1064,6 @@
             scratchCtx.fillRect(0, 0, w, h);
 
             const drawScratchTextAndFrame = () => {
-                // Feine gebürstete Metall-Linien
-                scratchCtx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
-                scratchCtx.lineWidth = 1;
-                for (let y = 0; y < h; y += 3) {
-                    scratchCtx.beginPath();
-                    scratchCtx.moveTo(0, y);
-                    scratchCtx.lineTo(w, y);
-                    scratchCtx.stroke();
-                }
-
                 // Dezenter Prägerahmen
                 scratchCtx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
                 scratchCtx.lineWidth = 1.5;
