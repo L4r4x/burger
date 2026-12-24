@@ -426,6 +426,31 @@
         .toast-banner.show {
             transform: translateX(-50%) translateY(0);
         }
+
+        /* Sanfte Übergänge zwischen Hero-Screen und Kartenstapel */
+        #phase-hero {
+            transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #phase-hero.fade-out {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        @keyframes deckSmoothIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        #phase-deck.smooth-in {
+            animation: deckSmoothIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
     </style>
 </head>
 <body>
@@ -912,16 +937,29 @@
             }
 
             // Titel einmalig gross & zentriert (LIEBLINGS-BURGERMEISTER in Gold)
+            // Engerer Zeilenabstand, fetter & etwas mehr Buchstabenabstand
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            ctx.font = '400 44px "Anton", sans-serif';
-            ctx.fillStyle = '#F5EFE6';
-            ctx.fillText('FÜR MIINE', w / 2, h * 0.39);
+            ctx.font = '900 44px "Anton", sans-serif';
+            ctx.letterSpacing = '2px';
+            ctx.lineWidth = 1.6;
+            ctx.lineJoin = 'round';
 
+            // Titel einmalig gross & zentriert (exakt wie auf der zweiten Seite)
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            const centerY = h * 0.48;
+            ctx.font = '400 62px "Anton", sans-serif';
             ctx.fillStyle = '#F59E0B';
-            ctx.fillText('LIEBLINGS-', w / 2, h * 0.49);
-            ctx.fillText('BURGERMEISTER', w / 2, h * 0.59);
+            ctx.fillText('GUETSCHIIN', w / 2, centerY - 88);
+
+            ctx.font = '400 52px "Anton", sans-serif';
+            ctx.fillStyle = '#F5EFE6';
+            ctx.fillText('XXL SMASH', w / 2, centerY - 26);
+            ctx.fillText('BURGER DATE', w / 2, centerY + 28);
+            ctx.fillText('NIGHT', w / 2, centerY + 82);
         }
 
         function setupScratchCanvas() {
@@ -1051,10 +1089,18 @@
             setTimeout(() => {
                 appShell.classList.remove('shake-active');
                 smashTriggerBtn.classList.remove('pressed');
+                phaseHero.classList.add('fade-out');
+            }, 460);
+
+            setTimeout(() => {
                 phaseHero.classList.add('hidden');
+                phaseHero.classList.remove('fade-out');
                 phaseDeck.classList.remove('hidden');
+                phaseDeck.classList.remove('smooth-in');
+                void phaseDeck.offsetWidth;
+                phaseDeck.classList.add('smooth-in');
                 renderDeck();
-            }, 620);
+            }, 860);
         });
 
         function updateDeckControls() {
@@ -1097,7 +1143,6 @@
                         <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black to-transparent"></div>
                     </div>
                     <div class="flex-1 bg-black px-6 pb-6 pt-2 flex flex-col items-center justify-center text-center">
-                        <span class="font-mono text-[10px] tracking-[0.2em] text-cheddar uppercase mb-1.5">${card.kicker}</span>
                         <h3 class="font-display text-[32px] leading-[1.04] tracking-wide uppercase text-cream">${card.title}</h3>
                     </div>
                 `;
@@ -1193,7 +1238,8 @@
 
             phaseTicket.classList.add('hidden');
             phaseDeck.classList.add('hidden');
-            phaseHero.classList.remove('hidden');
+            phaseDeck.classList.remove('smooth-in');
+            phaseHero.classList.remove('hidden', 'fade-out');
             phaseHero.style.opacity = '1';
             phaseHero.style.transform = 'scale(1)';
 
