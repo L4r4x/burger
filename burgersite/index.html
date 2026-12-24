@@ -294,7 +294,7 @@
             width: calc(100% - 48px);
             max-width: 345px;
             height: 530px;
-            background: #141210;
+            background: #000000;
             border: 1px solid rgba(245, 239, 230, 0.12);
             border-top-color: rgba(245, 158, 11, 0.32);
             border-radius: 26px;
@@ -1333,12 +1333,12 @@
                     <div class="swipe-stamp-badge">CHECK ✓</div>
 
                     <!-- Saftiges Food-Foto (72% der Kartenhöhe für maximale Präsenz) -->
-                    <div class="relative h-[72%] w-full overflow-hidden bg-[#080706]">
+                    <div class="relative h-[72%] w-full overflow-hidden bg-[#000000]">
                         <img src="${item.image}"
                              onerror="this.src='${item.fallback}'"
                              alt="${item.title}"
                              class="w-full h-full ${item.fit || 'object-cover'} pointer-events-none">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#141210] via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent"></div>
 
                         <!-- Gestempelter Badge -->
                         <div class="absolute bottom-3 left-5">
