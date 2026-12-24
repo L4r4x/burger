@@ -947,19 +947,19 @@
             ctx.lineJoin = 'round';
 
             // Titel einmalig gross & zentriert (exakt wie auf der zweiten Seite)
+            // Titel einmalig gross & zentriert (Format wie GUETSCHIIN-Screenshot)
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
             const centerY = h * 0.48;
-            ctx.font = '400 62px "Anton", sans-serif';
-            ctx.fillStyle = '#F59E0B';
-            ctx.fillText('GUETSCHIIN', w / 2, centerY - 88);
-
             ctx.font = '400 52px "Anton", sans-serif';
             ctx.fillStyle = '#F5EFE6';
-            ctx.fillText('XXL SMASH', w / 2, centerY - 26);
-            ctx.fillText('BURGER DATE', w / 2, centerY + 28);
-            ctx.fillText('NIGHT', w / 2, centerY + 82);
+            ctx.fillText('FÜR MIN', w / 2, centerY - 58);
+
+            ctx.font = '400 52px "Anton", sans-serif';
+            ctx.fillStyle = '#F59E0B';
+            ctx.fillText('LIEBLINGS-', w / 2, centerY);
+            ctx.fillText('BURGERMEISTER', w / 2, centerY + 58);
         }
 
         function setupScratchCanvas() {
@@ -1126,23 +1126,23 @@
                 el.style.backgroundColor = '#000000';
                 el.style.transform = `translateY(${offset * 12}px) scale(${1 - offset * 0.045}) rotate(${offset === 0 ? 0 : offset % 2 === 1 ? -1.8 : 1.8}deg)`;
                 // Verdeckte Karten bleiben leicht dahinter, aber Karte 05 wird bei Karte 04 komplett ausgeblendet,
-                // damit das Hochformat-Foto nicht hinter dem schwarzen Bild von Karte 04 hervorblitzt.
+                // Verdeckte Karten bleiben als physischer Stapel leicht dahinter sichtbar,
+                // aber deren Inhalt (Bild & Text) wird ausgeblendet, damit nichts durchblitzt.
                 el.style.opacity = offset === 0 ? '1' : offset > 2 ? '0' : `${Math.max(0, 0.72 - offset * 0.2)}`;
                 el.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
 
-                const isCoveredByTransparentCard = card.num === '05' && offset > 0;
-                const imgVisibilityClass = isCoveredByTransparentCard ? 'opacity-0' : 'opacity-100';
+                const contentVisibilityClass = offset > 0 ? 'opacity-0' : 'opacity-100';
 
                 el.innerHTML = `
                     <div class="swipe-stamp-badge">${card.stamp}</div>
-                    <div class="relative w-full h-[72%] bg-black overflow-hidden">
+                    <div class="relative w-full h-[72%] bg-black overflow-hidden ${contentVisibilityClass} transition-opacity duration-200">
                         <img src="${card.image}"
                              onerror="this.src='${card.fallback}'"
                              alt="${card.title}"
-                             class="w-full h-full ${card.fit} ${imgVisibilityClass} transition-opacity duration-200">
+                             class="w-full h-full ${card.fit}">
                         <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black to-transparent"></div>
                     </div>
-                    <div class="flex-1 bg-black px-6 pb-6 pt-2 flex flex-col items-center justify-center text-center">
+                    <div class="flex-1 bg-black px-6 pb-6 pt-2 flex flex-col items-center justify-center text-center ${contentVisibilityClass} transition-opacity duration-200">
                         <h3 class="font-display text-[32px] leading-[1.04] tracking-wide uppercase text-cream">${card.title}</h3>
                     </div>
                 `;
