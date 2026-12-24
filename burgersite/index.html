@@ -604,12 +604,12 @@
                 <!-- Gold-Schwarzer VIP-Pass Header mit modernem Spacing -->
                 <div class="bg-gradient-to-r from-cheddar via-[#F6AD2B] to-cheddar text-obsidian px-6 py-6">
                     <h2 class="font-display text-[26px] tracking-wide uppercase leading-[1.06]">
-                        GUETSCHIN<br>
+                        GUETSCHIIN<br>
                         XXL SMASH BURGER<br>
                         DATE NIGHT
                     </h2>
                     <p class="text-[12px] font-semibold opacity-85 mt-2.5">
-                        ilösbar amne Abig dinere Wahl. En Guete!
+                        Iilösbar anere Aabig vo diinere Wahl. En Guete!
                     </p>
                 </div>
 
@@ -1089,54 +1089,73 @@
             deckPrevBtn.disabled = idx === 0;
         }
 
-        function renderDeck() {
+        function initDeckCards() {
+            if (deckStage.children.length === BENEFITS_CARDS.length) return;
             deckStage.innerHTML = '';
-            updateDeckControls();
 
             BENEFITS_CARDS.forEach((card, i) => {
-                if (i < appState.currentCardIndex) return;
-                const offset = i - appState.currentCardIndex;
                 const el = document.createElement('div');
                 el.className = 'benefit-card';
-                el.style.zIndex = BENEFITS_CARDS.length - i;
+                el.dataset.index = i;
                 el.style.backgroundColor = '#000000';
-                el.style.transform = `translateY(${offset * 12}px) scale(${1 - offset * 0.045}) rotate(${offset === 0 ? 0 : offset % 2 === 1 ? -1.8 : 1.8}deg)`;
-                // Verdeckte Karten bleiben leicht dahinter, aber Karte 05 wird bei Karte 04 komplett ausgeblendet,
-                // Verdeckte Karten bleiben als physischer Stapel leicht dahinter sichtbar,
-                // aber deren Inhalt (Bild & Text) wird ausgeblendet, damit nichts durchblitzt.
-                el.style.opacity = offset === 0 ? '1' : offset > 2 ? '0' : `${Math.max(0, 0.72 - offset * 0.2)}`;
-                el.style.transition = 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1)';
-
-                const contentVisibilityClass = offset > 0 ? 'opacity-0' : 'opacity-100';
+                el.style.zIndex = BENEFITS_CARDS.length - i;
 
                 el.innerHTML = `
                     <div class="swipe-stamp-badge">${card.stamp}</div>
-                    <div class="relative w-full h-[72%] bg-black overflow-hidden ${contentVisibilityClass} transition-opacity duration-300 ease-out">
+                    <div class="card-content-wrap relative w-full h-[72%] bg-black overflow-hidden transition-opacity duration-350 ease-out">
                         <img src="${card.image}"
                              onerror="this.src='${card.fallback}'"
                              alt="${card.title}"
                              class="w-full h-full ${card.fit}">
                         <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black to-transparent"></div>
                     </div>
-                    <div class="flex-1 bg-black px-6 pb-6 pt-2 flex flex-col items-center justify-center text-center ${contentVisibilityClass} transition-opacity duration-300 ease-out">
+                    <div class="card-content-wrap flex-1 bg-black px-6 pb-6 pt-2 flex flex-col items-center justify-center text-center transition-opacity duration-350 ease-out">
                         <h3 class="font-display text-[32px] leading-[1.04] tracking-wide uppercase text-cream">${card.title}</h3>
                     </div>
                 `;
 
-                if (offset === 0) {
-                    attachSwipeLogic(el);
-                }
+                attachSwipeLogic(el, i);
                 deckStage.appendChild(el);
             });
         }
 
-        function attachSwipeLogic(cardEl) {
+        function renderDeck() {
+            initDeckCards();
+            updateDeckControls();
+
+            const cards = Array.from(deckStage.querySelectorAll('.benefit-card'));
+            cards.forEach((el, i) => {
+                const offset = i - appState.currentCardIndex;
+                const stamp = el.querySelector('.swipe-stamp-badge');
+                const contentWraps = el.querySelectorAll('.card-content-wrap');
+
+                el.style.transition = 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1)';
+                if (stamp) stamp.style.opacity = '0';
+
+                if (offset < 0) {
+                    // Bereits weggewischte Karten bleiben unsichtbar links/rechts ausserhalb
+                    el.style.pointerEvents = 'none';
+                    el.style.opacity = '0';
+                    const outDir = Number(el.dataset.exitDir || 1);
+                    el.style.transform = `translateX(${outDir * 420}px) rotate(${outDir * 14}deg)`;
+                    contentWraps.forEach(w => w.style.opacity = '0');
+                } else {
+                    el.style.pointerEvents = offset === 0 ? 'auto' : 'none';
+                    el.style.transform = `translateY(${offset * 12}px) scale(${1 - offset * 0.045}) rotate(${offset === 0 ? 0 : offset % 2 === 1 ? -1.8 : 1.8}deg)`;
+                    el.style.opacity = offset === 0 ? '1' : offset > 2 ? '0' : `${Math.max(0, 0.72 - offset * 0.2)}`;
+                    contentWraps.forEach(w => w.style.opacity = offset === 0 ? '1' : '0');
+                }
+            });
+        }
+
+        function attachSwipeLogic(cardEl, cardIndex) {
             let startX = 0;
             let currentX = 0;
             let dragging = false;
             const stamp = cardEl.querySelector('.swipe-stamp-badge');
 
             cardEl.addEventListener('pointerdown', (e) => {
+                if (cardIndex !== appState.currentCardIndex) return;
                 dragging = true;
                 startX = e.clientX;
                 currentX = 0;
@@ -1161,7 +1180,7 @@
                     const dir = currentX > 0 ? 1 : -1;
                     advanceCard(cardEl, dir);
                 } else {
-                    cardEl.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
+                    cardEl.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
                     cardEl.style.transform = 'translateX(0) rotate(0deg)';
                     if (stamp) stamp.style.opacity = '0';
                 }
@@ -1170,23 +1189,27 @@
 
         function advanceCard(topCardEl, dir = 1) {
             audio.playTap();
-            if (topCardEl) {
-                topCardEl.style.transition = 'transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1)';
-                topCardEl.style.transform = `translateX(${dir * 380}px) rotate(${dir * 12}deg)`;
-                topCardEl.style.opacity = '0';
-            }
-            setTimeout(() => {
-                if (appState.currentCardIndex < BENEFITS_CARDS.length - 1) {
-                    appState.currentCardIndex++;
-                    renderDeck();
-                } else {
-                    openFinalVipTicket();
+            if (appState.currentCardIndex < BENEFITS_CARDS.length - 1) {
+                if (topCardEl) {
+                    topCardEl.dataset.exitDir = String(dir);
                 }
-            }, 340);
+                appState.currentCardIndex++;
+                renderDeck();
+            } else {
+                if (topCardEl) {
+                    topCardEl.dataset.exitDir = String(dir);
+                    topCardEl.style.transition = 'transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1)';
+                    topCardEl.style.transform = `translateX(${dir * 420}px) rotate(${dir * 14}deg)`;
+                    topCardEl.style.opacity = '0';
+                }
+                setTimeout(() => {
+                    openFinalVipTicket();
+                }, 360);
+            }
         }
 
         deckNextBtn.addEventListener('click', () => {
-            const topCard = deckStage.querySelector('.benefit-card');
+            const topCard = deckStage.querySelector(`.benefit-card[data-index="${appState.currentCardIndex}"]`);
             advanceCard(topCard, 1);
         });
 
