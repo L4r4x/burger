@@ -617,43 +617,19 @@
                     <div class="w-full border-t border-dashed border-cheddar/30 mx-5"></div>
                 </div>
 
-                <!-- Interaktive Favoriten & Terminwahl -->
-                <div class="p-6 pt-3 space-y-5">
-                    <div>
-                        <span class="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-cheddar block mb-3">
-                            DIINI FAVORITE AAKLICKE:
-                        </span>
-                        <div class="flex flex-wrap gap-2" id="toppings-selector">
-                            <button type="button" class="chip-btn selected px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Potato Rolls">Potato Rolls</button>
-                            <button type="button" class="chip-btn px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Brioche Buns">Brioche Buns</button>
-                            <button type="button" class="chip-btn selected px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Extra Cheddar">Extra Cheddar</button>
-                            <button type="button" class="chip-btn selected px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Crispy Bacon">Crispy Bacon</button>
-                            <button type="button" class="chip-btn selected px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Karamellisierte Zwible">Karamellisierte Zwible</button>
-                            <button type="button" class="chip-btn px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Jalapeños">Jalapeños</button>
-                            <button type="button" class="chip-btn selected px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Trüffel-Mayo">Trüffel-Mayo</button>
-                            <button type="button" class="chip-btn selected px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-[11.5px] text-cream/85" data-item="Homemade Smash-Sauce">Homemade Smash-Sauce</button>
-                        </div>
-                    </div>
-
-                    <div>
-                        <span class="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-cream/65 block mb-2.5">
-                            DIIN WUNSCHTERMIN:
-                        </span>
-                        <div class="grid grid-cols-3 gap-2" id="date-selector">
-                            <button type="button" class="date-chip selected py-2.5 px-2 rounded-xl bg-obsidian border border-white/15 text-[10.5px] text-cream/85 text-center leading-snug" data-date="Das Wuchenänd">
-                                Das<br>Wuchenänd
-                            </button>
-                            <button type="button" class="date-chip py-2.5 px-2 rounded-xl bg-obsidian border border-white/15 text-[10.5px] text-cream/85 text-center leading-snug" data-date="Nächschte Friitig">
-                                Nächschte<br>Friitig
-                            </button>
-                            <button type="button" class="date-chip py-2.5 px-2 rounded-xl bg-obsidian border border-white/15 text-[10.5px] text-cream/85 text-center leading-snug" data-date="Spontan nach em Fiirobig">
-                                Spontan nach<br>em Fiirobig
-                            </button>
-                        </div>
-                    </div>
+                <!-- Persönliche Botschaft statt unpersönlichem Formular -->
+                <div class="p-6 pt-4 space-y-5">
+                    <p class="text-[14px] leading-[1.65] text-cream/90 font-medium text-center">
+                        Ich hoffe du freusch dich drüber und ich freue mich sehrr uf das Date.
+                        Danke für alles wo du das Jahr für mich gmacht hesch, min Schatz.
+                        Ich bin dir unendlich dankbar für die schöne Ferie und für all die schöne und lustige Moment womir mitenand erläbt hend.
+                    </p>
+                    <p class="font-display text-[26px] tracking-wide text-cheddar text-center">
+                        I LOVE YOU 😘
+                    </p>
 
                     <!-- Barcode-Footer -->
-                    <div class="pt-1 flex items-center justify-between opacity-60">
+                    <div class="pt-2 flex items-center justify-between opacity-60">
                         <div class="flex gap-[2px] h-4 items-end">
                             <span class="w-[2px] h-4 bg-cream"></span>
                             <span class="w-[1px] h-3 bg-cream"></span>
@@ -671,28 +647,12 @@
                 </div>
             </div>
 
-            <!-- WhatsApp Action Button -->
-            <div class="space-y-2.5">
-                <a id="whatsapp-share-btn" href="#" target="_blank" rel="noopener noreferrer"
-                    class="w-full py-4 px-5 rounded-2xl bg-[#25D366] text-obsidian font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2.5 shadow-[0_12px_28px_rgba(37,211,102,0.28)] active:scale-95 transition">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                    </svg>
-                    <span>Bstellig per WhatsApp schicke</span>
-                </a>
-
-                <!-- Dezenter Reset-Link ganz unten -->
-                <div class="pt-1 flex items-center justify-center gap-4">
-                    <button id="copy-order-btn" type="button"
-                        class="font-mono text-[10px] tracking-wider uppercase text-cream/45 hover:text-cheddar transition py-1">
-                        Text kopiere
-                    </button>
-                    <span class="text-white/15">•</span>
-                    <button id="reset-all-btn" type="button"
-                        class="font-mono text-[10px] tracking-wider uppercase text-cream/45 hover:text-cheddar transition py-1">
-                        Rubbellos nomal mache ↺
-                    </button>
-                </div>
+            <!-- Dezenter Reset-Link ganz unten -->
+            <div class="pt-1 flex items-center justify-center">
+                <button id="reset-all-btn" type="button"
+                    class="font-mono text-[10px] tracking-wider uppercase text-cream/45 hover:text-cheddar transition py-1">
+                    Rubbellos nomal mache ↺
+                </button>
             </div>
         </section>
 
@@ -765,765 +725,462 @@
         };
 
         // ============================================================================
-        // 2. SELBSTGEBAUTE WEB AUDIO API SOUND-ENGINE (ZERO EXTERNAL AUDIO FILES)
+        // 2. DOM ELEMENT REFERENCES
         // ============================================================================
-        class SmashAudioEngine {
-            constructor() {
-                this.ctx = null;
-                this.noiseBuffer = null;
-                this.lastScratchSoundTime = 0;
-            }
-
-            unlock() {
-                if (!this.ctx) {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (!AudioCtx) return;
-                    this.ctx = new AudioCtx();
-                    this.createNoiseBuffer();
-                }
-                if (this.ctx && this.ctx.state === 'suspended') {
-                    this.ctx.resume().catch(() => {});
-                }
-            }
-
-            createNoiseBuffer() {
-                if (!this.ctx) return;
-                const bufferSize = this.ctx.sampleRate * 2;
-                this.noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-                const data = this.noiseBuffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = Math.random() * 2 - 1;
-                }
-            }
-
-            // 1) Rubbel-Sound: Gefiltertes Rauschen beim Kratzen über die Folie
-            playScratch() {
-                this.unlock();
-                if (!this.ctx || !this.noiseBuffer) return;
-                const now = this.ctx.currentTime;
-                if (now - this.lastScratchSoundTime < 0.045) return;
-                this.lastScratchSoundTime = now;
-
-                const src = this.ctx.createBufferSource();
-                src.buffer = this.noiseBuffer;
-
-                const filter = this.ctx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.setValueAtTime(2200 + Math.random() * 900, now);
-                filter.Q.setValueAtTime(2.4, now);
-
-                const gain = this.ctx.createGain();
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.11, now + 0.01);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
-
-                src.connect(filter);
-                filter.connect(gain);
-                gain.connect(this.ctx.destination);
-
-                src.start(now, Math.random() * 1.5, 0.07);
-            }
-
-            // 2) Enthüllungs-Bass-Drop + warmer Akkord beim Auflösen des Rubbelloses
-            playRevealDrop() {
-                this.unlock();
-                if (!this.ctx) return;
-                const now = this.ctx.currentTime;
-
-                // Tiefer Sub-Bass Drop
-                const subOsc = this.ctx.createOscillator();
-                const subGain = this.ctx.createGain();
-                subOsc.type = 'sine';
-                subOsc.frequency.setValueAtTime(115, now);
-                subOsc.frequency.exponentialRampToValueAtTime(38, now + 0.75);
-
-                subGain.gain.setValueAtTime(0.001, now);
-                subGain.gain.linearRampToValueAtTime(0.32, now + 0.04);
-                subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
-
-                subOsc.connect(subGain);
-                subGain.connect(this.ctx.destination);
-                subOsc.start(now);
-                subOsc.stop(now + 0.9);
-
-                // Warmer Synth-Akkord (D-Moll9 / Fmaj7 Wärme)
-                const freqs = [146.83, 220.0, 261.63, 329.63];
-                freqs.forEach((f, idx) => {
-                    const osc = this.ctx.createOscillator();
-                    const filter = this.ctx.createBiquadFilter();
-                    const gain = this.ctx.createGain();
-
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(f, now + idx * 0.03);
-
-                    filter.type = 'lowpass';
-                    filter.frequency.setValueAtTime(1100, now);
-
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.linearRampToValueAtTime(0.065, now + 0.12);
-                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.35);
-
-                    osc.connect(filter);
-                    filter.connect(gain);
-                    gain.connect(this.ctx.destination);
-
-                    osc.start(now + idx * 0.025);
-                    osc.stop(now + 1.4);
-                });
-            }
-
-            // 3) Smash-Zisch-Sound (Sizzle) + dumpfer Gusseisen-Aufprall
-            playSmashSizzle() {
-                this.unlock();
-                if (!this.ctx || !this.noiseBuffer) return;
-                const now = this.ctx.currentTime;
-
-                // Schwerer Gusseisen-Aufprall (Thud)
-                const impactOsc = this.ctx.createOscillator();
-                const impactGain = this.ctx.createGain();
-                impactOsc.type = 'sine';
-                impactOsc.frequency.setValueAtTime(150, now);
-                impactOsc.frequency.exponentialRampToValueAtTime(32, now + 0.24);
-
-                impactGain.gain.setValueAtTime(0.45, now);
-                impactGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-
-                impactOsc.connect(impactGain);
-                impactGain.connect(this.ctx.destination);
-                impactOsc.start(now);
-                impactOsc.stop(now + 0.3);
-
-                // Metallisches Klingen der Gusseisen-Platte
-                const metalOsc = this.ctx.createOscillator();
-                const metalGain = this.ctx.createGain();
-                metalOsc.type = 'square';
-                metalOsc.frequency.setValueAtTime(420, now);
-                metalOsc.frequency.exponentialRampToValueAtTime(190, now + 0.09);
-                metalGain.gain.setValueAtTime(0.08, now);
-                metalGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-                metalOsc.connect(metalGain);
-                metalGain.connect(this.ctx.destination);
-                metalOsc.start(now);
-                metalOsc.stop(now + 0.11);
-
-                // Intensives Grill-Zischen (Sizzle Noise)
-                const sizzleSrc = this.ctx.createBufferSource();
-                sizzleSrc.buffer = this.noiseBuffer;
-
-                const highpass = this.ctx.createBiquadFilter();
-                highpass.type = 'highpass';
-                highpass.frequency.setValueAtTime(2800, now);
-
-                const bandpass = this.ctx.createBiquadFilter();
-                bandpass.type = 'bandpass';
-                bandpass.frequency.setValueAtTime(5200, now);
-                bandpass.Q.setValueAtTime(0.8, now);
-
-                const sizzleGain = this.ctx.createGain();
-                sizzleGain.gain.setValueAtTime(0.001, now);
-                sizzleGain.gain.linearRampToValueAtTime(0.28, now + 0.05);
-                sizzleGain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
-
-                sizzleSrc.connect(highpass);
-                highpass.connect(bandpass);
-                bandpass.connect(sizzleGain);
-                sizzleGain.connect(this.ctx.destination);
-
-                sizzleSrc.start(now, 0, 1.5);
-            }
-
-            // 4) Karten-Wisch- & Stempel-Sound
-            playCardSwipe() {
-                this.unlock();
-                if (!this.ctx || !this.noiseBuffer) return;
-                const now = this.ctx.currentTime;
-
-                // Papier-Swish
-                const swishSrc = this.ctx.createBufferSource();
-                swishSrc.buffer = this.noiseBuffer;
-
-                const filter = this.ctx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.setValueAtTime(750, now);
-                filter.frequency.exponentialRampToValueAtTime(1850, now + 0.14);
-                filter.Q.setValueAtTime(1.1, now);
-
-                const swishGain = this.ctx.createGain();
-                swishGain.gain.setValueAtTime(0.001, now);
-                swishGain.gain.linearRampToValueAtTime(0.16, now + 0.03);
-                swishGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-
-                swishSrc.connect(filter);
-                filter.connect(swishGain);
-                swishGain.connect(this.ctx.destination);
-                swishSrc.start(now, 0.2, 0.2);
-
-                // Satter Stempel-Thud
-                const thudOsc = this.ctx.createOscillator();
-                const thudGain = this.ctx.createGain();
-                thudOsc.type = 'sine';
-                thudOsc.frequency.setValueAtTime(110, now + 0.04);
-                thudOsc.frequency.exponentialRampToValueAtTime(45, now + 0.14);
-
-                thudGain.gain.setValueAtTime(0.22, now + 0.04);
-                thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-
-                thudOsc.connect(thudGain);
-                thudGain.connect(this.ctx.destination);
-                thudOsc.start(now + 0.04);
-                thudOsc.stop(now + 0.17);
-            }
-
-            // 5) Kurze edle Ticket-Fanfare
-            playTicketFanfare() {
-                this.unlock();
-                if (!this.ctx) return;
-                const now = this.ctx.currentTime;
-                const notes = [293.66, 369.99, 440.0, 587.33]; // D-Dur / Gold-Akkord
-
-                notes.forEach((freq, idx) => {
-                    const start = now + idx * 0.065;
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(freq, start);
-
-                    gain.gain.setValueAtTime(0.001, start);
-                    gain.gain.linearRampToValueAtTime(0.11, start + 0.03);
-                    gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.85);
-
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-
-                    osc.start(start);
-                    osc.stop(start + 0.9);
-                });
-            }
-
-            playTap() {
-                this.unlock();
-                if (!this.ctx) return;
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(320, now);
-                osc.frequency.exponentialRampToValueAtTime(120, now + 0.045);
-                gain.gain.setValueAtTime(0.1, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.055);
-            }
-        }
-
-        const audio = new SmashAudioEngine();
-
-        // Automatische Audio-Aktivierung beim allerersten Pointer-/Touch-Event
-        window.addEventListener('pointerdown', () => audio.unlock(), { passive: true });
-
         const appShell = document.getElementById('app-shell');
-
-        // ============================================================================
-        // 3. PHASE 1: RUBBELLOS-STARTSEITE (HTML5 CANVAS SCRATCH-OFF)
-        // ============================================================================
         const scratchLayer = document.getElementById('scratch-layer');
         const scratchCanvas = document.getElementById('scratch-canvas');
         const scratchHint = document.getElementById('scratch-hint');
-        const scratchCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
-
-        let isScratching = false;
-        let lastScratchPt = null;
-        let scratchMoveCount = 0;
-
-        function setupScratchCanvas() {
-            appState.isScratchRevealed = false;
-            scratchLayer.classList.remove('revealed');
-            scratchHint.style.opacity = '1';
-            scratchMoveCount = 0;
-
-            const rect = appShell.getBoundingClientRect();
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            scratchCanvas.width = rect.width * dpr;
-            scratchCanvas.height = rect.height * dpr;
-            scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            const w = rect.width;
-            const h = rect.height;
-
-            scratchCtx.globalCompositeOperation = 'source-over';
-
-            // 1) Dunkle, ruhige Rubbelfolie (#11100F bis #1B1917)
-            const foilGrad = scratchCtx.createLinearGradient(0, 0, w, h);
-            foilGrad.addColorStop(0, '#141312');
-            foilGrad.addColorStop(0.5, '#1D1B19');
-            foilGrad.addColorStop(1, '#0F0E0D');
-            scratchCtx.fillStyle = foilGrad;
-            scratchCtx.fillRect(0, 0, w, h);
-
-            const drawScratchTextAndFrame = () => {
-                // Dezenter Prägerahmen
-                scratchCtx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
-                scratchCtx.lineWidth = 1.5;
-                scratchCtx.strokeRect(20, 20, w - 40, h - 40);
-
-                // 2) Eingeprägte Typografie auf der Rubbelfolie (einmalig, gross & zentriert)
-                scratchCtx.save();
-                scratchCtx.textAlign = 'center';
-                scratchCtx.shadowColor = 'rgba(0, 0, 0, 0.85)';
-                scratchCtx.shadowBlur = 14;
-                scratchCtx.shadowOffsetY = 3;
-
-                scratchCtx.fillStyle = '#F5EFE6';
-                scratchCtx.font = '400 50px "Anton", sans-serif';
-                scratchCtx.fillText('FÜR MIINE', w / 2, h * 0.42);
-
-                scratchCtx.fillStyle = '#F59E0B';
-                scratchCtx.fillText('LIEBLINGS-', w / 2, h * 0.50);
-
-                scratchCtx.fillStyle = '#F59E0B';
-                scratchCtx.fillText('BURGERMEISTER', w / 2, h * 0.58);
-                scratchCtx.restore();
-            };
-
-            // Erstmal Text & Rahmen direkt zeichnen (falls Bild noch lädt oder fehlt)
-            drawScratchTextAndFrame();
-
-            // Hochformat-Bild vollflächig (object-cover) auf die Rubbelfolie laden
-            const coverImg = new Image();
-            coverImg.onload = () => {
-                if (appState.isScratchRevealed) return;
-                scratchCtx.globalCompositeOperation = 'source-over';
-
-                // Berechnet object-cover für das Hochformat-Foto
-                const imgRatio = coverImg.naturalWidth / coverImg.naturalHeight;
-                const canvasRatio = w / h;
-                let drawW, drawH, offsetX, offsetY;
-
-                if (imgRatio > canvasRatio) {
-                    drawH = h;
-                    drawW = h * imgRatio;
-                    offsetX = (w - drawW) / 2;
-                    offsetY = 0;
-                } else {
-                    drawW = w;
-                    drawH = w / imgRatio;
-                    offsetX = 0;
-                    offsetY = (h - drawH) / 2;
-                }
-
-                scratchCtx.drawImage(coverImg, offsetX, offsetY, drawW, drawH);
-
-                // Dunkles Overlay über dem Foto, damit die Typo & das Rubbel-Feeling top bleiben
-                const dimGrad = scratchCtx.createLinearGradient(0, 0, 0, h);
-                dimGrad.addColorStop(0, 'rgba(10, 10, 10, 0.45)');
-                dimGrad.addColorStop(0.5, 'rgba(10, 10, 10, 0.58)');
-                dimGrad.addColorStop(1, 'rgba(10, 10, 10, 0.72)');
-                scratchCtx.fillStyle = dimGrad;
-                scratchCtx.fillRect(0, 0, w, h);
-
-                drawScratchTextAndFrame();
-            };
-            coverImg.src = './Rubbelbild.JPG';
-        }
-
-        function scratchAtPoint(x, y) {
-            if (appState.isScratchRevealed) return;
-
-            scratchCtx.globalCompositeOperation = 'destination-out';
-
-            if (lastScratchPt) {
-                scratchCtx.lineWidth = 110;
-                scratchCtx.lineCap = 'round';
-                scratchCtx.lineJoin = 'round';
-                scratchCtx.beginPath();
-                scratchCtx.moveTo(lastScratchPt.x, lastScratchPt.y);
-                scratchCtx.lineTo(x, y);
-                scratchCtx.stroke();
-            }
-
-            // Ausgefranste Ränder für echtes Rubbellos-Gefühl
-            for (let i = 0; i < 6; i++) {
-                const offsetX = (Math.random() - 0.5) * 68;
-                const offsetY = (Math.random() - 0.5) * 68;
-                const radius = 28 + Math.random() * 32;
-                scratchCtx.beginPath();
-                scratchCtx.arc(x + offsetX, y + offsetY, radius, 0, Math.PI * 2);
-                scratchCtx.fill();
-            }
-
-            lastScratchPt = { x, y };
-            audio.playScratch();
-
-            scratchMoveCount++;
-            if (scratchMoveCount === 3) {
-                scratchHint.style.opacity = '0';
-            }
-
-            if (scratchMoveCount % 12 === 0) {
-                checkScratchPercentage();
-            }
-        }
-
-        function checkScratchPercentage() {
-            if (appState.isScratchRevealed) return;
-            const w = scratchCanvas.width;
-            const h = scratchCanvas.height;
-            const imgData = scratchCtx.getImageData(0, 0, w, h).data;
-
-            let transparentPixels = 0;
-            let sampledPixels = 0;
-            for (let i = 3; i < imgData.length; i += 128) {
-                sampledPixels++;
-                if (imgData[i] < 128) {
-                    transparentPixels++;
-                }
-            }
-
-            const ratio = transparentPixels / sampledPixels;
-            if (ratio >= 0.38) {
-                revealScratchLayer();
-            }
-        }
-
-        function revealScratchLayer() {
-            if (appState.isScratchRevealed) return;
-            appState.isScratchRevealed = true;
-            scratchLayer.classList.add('revealed');
-            audio.playRevealDrop();
-        }
-
-        scratchLayer.addEventListener('pointerdown', (e) => {
-            isScratching = true;
-            scratchLayer.setPointerCapture(e.pointerId);
-            const rect = scratchLayer.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            lastScratchPt = { x, y };
-            scratchAtPoint(x, y);
-        });
-
-        scratchLayer.addEventListener('pointermove', (e) => {
-            if (!isScratching) return;
-            const rect = scratchLayer.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            scratchAtPoint(x, y);
-        });
-
-        scratchLayer.addEventListener('pointerup', () => {
-            isScratching = false;
-            lastScratchPt = null;
-            checkScratchPercentage();
-        });
-
-        // ============================================================================
-        // 4. PHASE 2: FREIGESTELLTER DOUBLE-SMASHBURGER & GUSSEISEN-PRESSE
-        // ============================================================================
         const phaseHero = document.getElementById('phase-hero');
         const phaseDeck = document.getElementById('phase-deck');
         const phaseTicket = document.getElementById('phase-ticket');
-
-        const burgerTiltStage = document.getElementById('burger-tilt-stage');
-        const burgerFloatWrap = document.getElementById('burger-float-wrap');
         const castIronPress = document.getElementById('cast-iron-press');
+        const burgerFloatWrap = document.getElementById('burger-float-wrap');
         const heatRing = document.getElementById('heat-ring');
         const smashTriggerBtn = document.getElementById('smash-trigger-btn');
-
-        // Subtile 3D-Neigung des Burgers bei Touch-Bewegung
-        appShell.addEventListener('pointermove', (e) => {
-            if (phaseHero.classList.contains('hidden') || !appState.isScratchRevealed) return;
-            const rect = appShell.getBoundingClientRect();
-            const normX = (e.clientX - rect.left) / rect.width - 0.5;
-            const normY = (e.clientY - rect.top) / rect.height - 0.5;
-            burgerTiltStage.style.transform = `perspective(700px) rotateY(${normX * 14}deg) rotateX(${-normY * 12}deg) translate3d(${normX * 10}px, ${normY * 6}px, 0)`;
-        });
-
-        let isSmashing = false;
-        smashTriggerBtn.addEventListener('click', () => {
-            if (isSmashing) return;
-            isSmashing = true;
-            smashTriggerBtn.classList.add('pressed');
-
-            // 1) Gusseisen-Presse saust von oben herab
-            castIronPress.classList.add('slam');
-
-            setTimeout(() => {
-                // 2) Aufprall: Burger wird gesmasht, Camera-Shake, Hitzering & Zisch-Sound
-                burgerFloatWrap.classList.add('squashed');
-                appShell.classList.remove('shake-active');
-                void appShell.offsetWidth; // Reflow für Animation
-                appShell.classList.add('shake-active');
-
-                heatRing.classList.remove('explode');
-                void heatRing.offsetWidth;
-                heatRing.classList.add('explode');
-
-                audio.playSmashSizzle();
-            }, 145);
-
-            // 3) Übergang in den 3D-Kartenstapel (Phase 3)
-            setTimeout(() => {
-                phaseHero.style.opacity = '0';
-                phaseHero.style.transform = 'scale(0.95)';
-                phaseHero.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
-
-                setTimeout(() => {
-                    phaseHero.classList.add('hidden');
-                    phaseDeck.classList.remove('hidden');
-                    renderCardDeck();
-                    isSmashing = false;
-                }, 320);
-            }, 820);
-        });
-
-        // ============================================================================
-        // 5. PHASE 3: PHYSISCHER 3D-KARTENSTAPEL (SWIPEABLE CARD DECK)
-        // ============================================================================
         const deckStage = document.getElementById('deck-stage');
         const deckSegments = document.getElementById('deck-segments').children;
         const deckPrevBtn = document.getElementById('deck-prev-btn');
         const deckNextBtn = document.getElementById('deck-next-btn');
         const deckNextText = document.getElementById('deck-next-text');
 
-        function renderCardDeck() {
-            deckStage.innerHTML = '';
-
-            if (appState.currentCardIndex >= BENEFITS_CARDS.length) {
-                openFinalVipTicket();
-                return;
-            }
-
-            // Segment-Balken aktualisieren
-            for (let i = 0; i < deckSegments.length; i++) {
-                if (i <= appState.currentCardIndex) {
-                    deckSegments[i].classList.remove('bg-white/15');
-                    deckSegments[i].classList.add('bg-cheddar');
-                } else {
-                    deckSegments[i].classList.remove('bg-cheddar');
-                    deckSegments[i].classList.add('bg-white/15');
+        // ============================================================================
+        // 3. WEB AUDIO API SOUND ENGINE (AUTO-UNLOCK ON FIRST INTERACTION)
+        // ============================================================================
+        const audio = {
+            ctx: null,
+            lastScratchTime: 0,
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
                 }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            },
+            playScratchTick() {
+                const nowMs = Date.now();
+                if (nowMs - this.lastScratchTime < 65) return;
+                this.lastScratchTime = nowMs;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const bufferSize = this.ctx.sampleRate * 0.04;
+                    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * 0.15;
+                    }
+                    const noise = this.ctx.createBufferSource();
+                    noise.buffer = buffer;
+                    const filter = this.ctx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 1800 + Math.random() * 800;
+                    noise.connect(filter);
+                    filter.connect(this.ctx.destination);
+                    noise.start();
+                } catch (e) {}
+            },
+            playRevealDrop() {
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(42, now + 0.45);
+                    gain.gain.setValueAtTime(0.35, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                } catch (e) {}
+            },
+            playSizzleSmash() {
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const now = this.ctx.currentTime;
+                    // Heavy thud
+                    const osc = this.ctx.createOscillator();
+                    const oscGain = this.ctx.createGain();
+                    osc.frequency.setValueAtTime(140, now);
+                    osc.frequency.exponentialRampToValueAtTime(30, now + 0.25);
+                    oscGain.gain.setValueAtTime(0.5, now);
+                    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.connect(oscGain);
+                    oscGain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                    // Grill sizzle
+                    const len = this.ctx.sampleRate * 0.7;
+                    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+                    const ch = buf.getChannelData(0);
+                    for (let i = 0; i < len; i++) {
+                        ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.32));
+                    }
+                    const src = this.ctx.createBufferSource();
+                    src.buffer = buf;
+                    const hp = this.ctx.createBiquadFilter();
+                    hp.type = 'highpass';
+                    hp.frequency.value = 3200;
+                    const g = this.ctx.createGain();
+                    g.gain.setValueAtTime(0.28, now);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+                    src.connect(hp);
+                    hp.connect(g);
+                    g.connect(this.ctx.destination);
+                    src.start(now);
+                } catch (e) {}
+            },
+            playTap() {
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(180, now + 0.06);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } catch (e) {}
+            },
+            playTicketFanfare() {
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const notes = [392.0, 493.88, 587.33, 783.99];
+                    notes.forEach((freq, idx) => {
+                        const now = this.ctx.currentTime + idx * 0.09;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now);
+                        gain.gain.setValueAtTime(0.14, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.46);
+                    });
+                } catch (e) {}
+            }
+        };
+
+        // ============================================================================
+        // 4. PHASE 1: FULLSCREEN SCRATCH-OFF CANVAS (RUBBELBILD.JPG)
+        // ============================================================================
+        let isScratching = false;
+        let lastScratchPoint = null;
+        let scratchMoves = 0;
+
+        function drawScratchOverlayContent(ctx, w, h, img) {
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.clearRect(0, 0, w, h);
+
+            if (img) {
+                const scale = Math.max(w / img.width, h / img.height);
+                const drawW = img.width * scale;
+                const drawH = img.height * scale;
+                const offsetX = (w - drawW) / 2;
+                const offsetY = (h - drawH) / 2;
+                ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+                // Dezent dunkler Gradient für scharfe Lesbarkeit der Schrift
+                const grad = ctx.createLinearGradient(0, 0, 0, h);
+                grad.addColorStop(0, 'rgba(10, 10, 10, 0.55)');
+                grad.addColorStop(0.5, 'rgba(10, 10, 10, 0.62)');
+                grad.addColorStop(1, 'rgba(10, 10, 10, 0.78)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+            } else {
+                const fallbackGrad = ctx.createLinearGradient(0, 0, w, h);
+                fallbackGrad.addColorStop(0, '#1B1917');
+                fallbackGrad.addColorStop(0.5, '#0F0E0D');
+                fallbackGrad.addColorStop(1, '#1A1714');
+                ctx.fillStyle = fallbackGrad;
+                ctx.fillRect(0, 0, w, h);
             }
 
-            deckPrevBtn.disabled = appState.currentCardIndex === 0;
-            deckNextText.textContent = appState.currentCardIndex === BENEFITS_CARDS.length - 1
-                ? 'VIP-TICKET UFMACHE'
-                : 'NÄCHSCHTI CHARTE';
+            // Titel einmalig gross & zentriert (LIEBLINGS-BURGERMEISTER in Gold)
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
 
-            // Maximal 3 gestapelte Karten gleichzeitig rendern
-            const visibleSlice = BENEFITS_CARDS.slice(appState.currentCardIndex, appState.currentCardIndex + 3);
+            ctx.font = '400 44px "Anton", sans-serif';
+            ctx.fillStyle = '#F5EFE6';
+            ctx.fillText('FÜR MIINE', w / 2, h * 0.39);
 
-            visibleSlice.slice().reverse().forEach((item, revIdx) => {
-                const depth = visibleSlice.length - 1 - revIdx;
-                const card = document.createElement('article');
-                card.className = 'benefit-card';
+            ctx.fillStyle = '#F59E0B';
+            ctx.fillText('LIEBLINGS-', w / 2, h * 0.49);
+            ctx.fillText('BURGERMEISTER', w / 2, h * 0.59);
+        }
 
-                const scale = 1 - depth * 0.045;
-                const translateY = depth * 14;
-                const tilt = depth === 0 ? 0 : (depth % 2 === 1 ? 2.4 : -2.2);
+        function setupScratchCanvas() {
+            appState.isScratchRevealed = false;
+            scratchMoves = 0;
+            lastScratchPoint = null;
+            scratchLayer.classList.remove('revealed');
+            scratchLayer.style.display = 'block';
+            scratchHint.style.opacity = '1';
 
-                card.style.zIndex = 30 - depth;
-                card.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale}) rotate(${tilt}deg)`;
-                card.style.opacity = depth === 2 ? '0.58' : '1';
-                card.style.transition = 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+            const rect = appShell.getBoundingClientRect();
+            const w = rect.width || window.innerWidth;
+            const h = rect.height || window.innerHeight;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-                card.innerHTML = `
-                    <div class="swipe-stamp-badge">CHECK ✓</div>
+            scratchCanvas.width = w * dpr;
+            scratchCanvas.height = h * dpr;
+            scratchCanvas.style.width = `${w}px`;
+            scratchCanvas.style.height = `${h}px`;
 
-                    <!-- Saftiges Food-Foto (72% der Kartenhöhe für maximale Präsenz) -->
-                    <div class="relative h-[72%] w-full overflow-hidden bg-[#000000]">
-                        <img src="${item.image}"
-                             onerror="this.src='${item.fallback}'"
-                             alt="${item.title}"
-                             class="w-full h-full ${item.fit || 'object-cover'} pointer-events-none">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent"></div>
+            const ctx = scratchCanvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                        <!-- Gestempelter Badge -->
-                        <div class="absolute bottom-3 left-5">
-                            <span class="px-2.5 py-1 rounded bg-cheddar text-obsidian font-mono text-[10px] font-bold tracking-wider uppercase shadow-md">
-                                ${item.stamp}
-                            </span>
-                        </div>
+            // Sofortiger Fallback, danach ./Rubbelbild.JPG drüberzeichnen sobald geladen
+            drawScratchOverlayContent(ctx, w, h, null);
+
+            const bgImg = new Image();
+            bgImg.onload = () => {
+                if (!appState.isScratchRevealed && scratchMoves === 0) {
+                    drawScratchOverlayContent(ctx, w, h, bgImg);
+                }
+            };
+            bgImg.src = './Rubbelbild.JPG';
+        }
+
+        function getPointerPos(e) {
+            const rect = scratchCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function scratchAt(pos) {
+            if (appState.isScratchRevealed) return;
+            const ctx = scratchCanvas.getContext('2d');
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 110;
+
+            ctx.beginPath();
+            if (lastScratchPoint) {
+                ctx.moveTo(lastScratchPoint.x, lastScratchPoint.y);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+            }
+            ctx.arc(pos.x, pos.y, 55, 0, Math.PI * 2);
+            ctx.fill();
+
+            lastScratchPoint = pos;
+            scratchMoves++;
+            audio.playScratchTick();
+
+            if (scratchMoves === 2) {
+                scratchHint.style.opacity = '0';
+            }
+            if (scratchMoves % 6 === 0) {
+                checkScratchPercentage();
+            }
+        }
+
+        function checkScratchPercentage() {
+            const ctx = scratchCanvas.getContext('2d');
+            const w = scratchCanvas.width;
+            const h = scratchCanvas.height;
+            const data = ctx.getImageData(0, 0, w, h).data;
+            let transparent = 0;
+            const step = 48;
+            const total = Math.floor(data.length / (4 * step));
+
+            for (let i = 3; i < data.length; i += 4 * step) {
+                if (data[i] < 128) transparent++;
+            }
+
+            if (total > 0 && transparent / total >= 0.38) {
+                appState.isScratchRevealed = true;
+                audio.playRevealDrop();
+                scratchLayer.classList.add('revealed');
+                setTimeout(() => {
+                    if (appState.isScratchRevealed) {
+                        scratchLayer.style.display = 'none';
+                    }
+                }, 760);
+            }
+        }
+
+        scratchCanvas.addEventListener('pointerdown', (e) => {
+            isScratching = true;
+            lastScratchPoint = null;
+            scratchAt(getPointerPos(e));
+        });
+        scratchCanvas.addEventListener('pointermove', (e) => {
+            if (!isScratching) return;
+            scratchAt(getPointerPos(e));
+        });
+        window.addEventListener('pointerup', () => {
+            isScratching = false;
+            lastScratchPoint = null;
+        });
+
+        // ============================================================================
+        // 5. PHASE 2 -> PHASE 3: SMASH PRESS ANIMATION & CARD DECK
+        // ============================================================================
+        smashTriggerBtn.addEventListener('click', () => {
+            audio.playSizzleSmash();
+            smashTriggerBtn.classList.add('pressed');
+            castIronPress.classList.add('slam');
+
+            setTimeout(() => {
+                burgerFloatWrap.classList.add('squashed');
+                appShell.classList.add('shake-active');
+                heatRing.classList.remove('explode');
+                void heatRing.offsetWidth;
+                heatRing.classList.add('explode');
+            }, 130);
+
+            setTimeout(() => {
+                appShell.classList.remove('shake-active');
+                smashTriggerBtn.classList.remove('pressed');
+                phaseHero.classList.add('hidden');
+                phaseDeck.classList.remove('hidden');
+                renderDeck();
+            }, 620);
+        });
+
+        function updateDeckControls() {
+            const idx = appState.currentCardIndex;
+            Array.from(deckSegments).forEach((seg, i) => {
+                seg.className = i <= idx
+                    ? 'h-[3px] rounded-full bg-cheddar transition-all duration-300'
+                    : 'h-[3px] rounded-full bg-white/15 transition-all duration-300';
+            });
+            deckPrevBtn.disabled = idx === 0;
+            deckNextText.textContent = idx === BENEFITS_CARDS.length - 1 ? 'ZUM GUETSCHIIN' : 'NÄCHSCHTI CHARTE';
+        }
+
+        function renderDeck() {
+            deckStage.innerHTML = '';
+            updateDeckControls();
+
+            BENEFITS_CARDS.forEach((card, i) => {
+                if (i < appState.currentCardIndex) return;
+                const offset = i - appState.currentCardIndex;
+                const el = document.createElement('div');
+                el.className = 'benefit-card';
+                el.style.zIndex = BENEFITS_CARDS.length - i;
+                el.style.transform = `translateY(${offset * 12}px) scale(${1 - offset * 0.045}) rotate(${offset === 0 ? 0 : offset % 2 === 1 ? -1.8 : 1.8}deg)`;
+                el.style.opacity = offset > 2 ? '0' : `${1 - offset * 0.16}`;
+                el.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+
+                el.innerHTML = `
+                    <div class="swipe-stamp-badge">${card.stamp}</div>
+                    <div class="relative w-full h-[72%] bg-black overflow-hidden">
+                        <img src="${card.image}"
+                             onerror="this.src='${card.fallback}'"
+                             alt="${card.title}"
+                             class="w-full h-full ${card.fit}">
+                        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black to-transparent"></div>
                     </div>
-
-                    <!-- Karten-Text nutzt den unteren Bereich grosszügig & zentriert aus -->
-                    <div class="flex-1 px-6 py-4 flex items-center">
-                        <h3 class="font-display text-[34px] leading-[1.04] tracking-wide uppercase text-cream">
-                            ${item.title}
-                        </h3>
+                    <div class="flex-1 bg-black px-6 pb-6 pt-2 flex flex-col items-center justify-center text-center">
+                        <span class="font-mono text-[10px] tracking-[0.2em] text-cheddar uppercase mb-1.5">${card.kicker}</span>
+                        <h3 class="font-display text-[32px] leading-[1.04] tracking-wide uppercase text-cream">${card.title}</h3>
                     </div>
                 `;
 
-                if (depth === 0) {
-                    bindCardSwipePhysics(card);
+                if (offset === 0) {
+                    attachSwipeLogic(el);
                 }
-
-                deckStage.appendChild(card);
+                deckStage.appendChild(el);
             });
         }
 
-        function bindCardSwipePhysics(cardEl) {
-            let dragging = false;
+        function attachSwipeLogic(cardEl) {
             let startX = 0;
-            let startY = 0;
-            let dx = 0;
-            let dy = 0;
-            const stampBadge = cardEl.querySelector('.swipe-stamp-badge');
+            let currentX = 0;
+            let dragging = false;
+            const stamp = cardEl.querySelector('.swipe-stamp-badge');
 
             cardEl.addEventListener('pointerdown', (e) => {
                 dragging = true;
                 startX = e.clientX;
-                startY = e.clientY;
-                dx = 0;
-                dy = 0;
-                cardEl.setPointerCapture(e.pointerId);
+                currentX = 0;
                 cardEl.style.transition = 'none';
+                cardEl.setPointerCapture(e.pointerId);
             });
 
             cardEl.addEventListener('pointermove', (e) => {
                 if (!dragging) return;
-                dx = e.clientX - startX;
-                dy = (e.clientY - startY) * 0.35;
-                const rot = dx * 0.058;
-
-                cardEl.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rot}deg)`;
-
-                const progress = Math.min(1, Math.abs(dx) / 80);
-                stampBadge.style.opacity = progress;
-                stampBadge.textContent = dx < 0 ? 'NEXT →' : 'CHECK ✓';
+                currentX = e.clientX - startX;
+                const rot = currentX * 0.055;
+                cardEl.style.transform = `translateX(${currentX}px) rotate(${rot}deg)`;
+                if (stamp) {
+                    stamp.style.opacity = Math.min(Math.abs(currentX) / 90, 1);
+                }
             });
 
             cardEl.addEventListener('pointerup', () => {
                 if (!dragging) return;
                 dragging = false;
-
-                if (Math.abs(dx) > 78) {
-                    const dir = dx > 0 ? 1 : -1;
-                    flingCardAway(cardEl, dir);
+                if (Math.abs(currentX) > 95) {
+                    const dir = currentX > 0 ? 1 : -1;
+                    advanceCard(cardEl, dir);
                 } else {
-                    cardEl.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)';
-                    cardEl.style.transform = 'translate3d(0, 0, 0) scale(1) rotate(0deg)';
-                    stampBadge.style.opacity = '0';
+                    cardEl.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
+                    cardEl.style.transform = 'translateX(0) rotate(0deg)';
+                    if (stamp) stamp.style.opacity = '0';
                 }
             });
         }
 
-        function flingCardAway(cardEl, direction = -1) {
-            audio.playCardSwipe();
-            cardEl.style.transition = 'transform 0.36s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.3s ease';
-            cardEl.style.transform = `translate3d(${direction * 470}px, 38px, 0) rotate(${direction * 22}deg)`;
-            cardEl.style.opacity = '0';
-
+        function advanceCard(topCardEl, dir = 1) {
+            audio.playTap();
+            if (topCardEl) {
+                topCardEl.style.transition = 'transform 0.35s ease, opacity 0.3s ease';
+                topCardEl.style.transform = `translateX(${dir * 420}px) rotate(${dir * 18}deg)`;
+                topCardEl.style.opacity = '0';
+            }
             setTimeout(() => {
-                appState.currentCardIndex++;
-                renderCardDeck();
-            }, 210);
+                if (appState.currentCardIndex < BENEFITS_CARDS.length - 1) {
+                    appState.currentCardIndex++;
+                    renderDeck();
+                } else {
+                    openFinalVipTicket();
+                }
+            }, 190);
         }
 
         deckNextBtn.addEventListener('click', () => {
-            const topCard = deckStage.querySelector('.benefit-card:last-child');
-            if (topCard) {
-                flingCardAway(topCard, -1);
-            }
+            const topCard = deckStage.querySelector('.benefit-card');
+            advanceCard(topCard, 1);
         });
 
         deckPrevBtn.addEventListener('click', () => {
             if (appState.currentCardIndex > 0) {
                 audio.playTap();
                 appState.currentCardIndex--;
-                renderCardDeck();
+                renderDeck();
             }
         });
 
         // ============================================================================
-        // 6. PHASE 4: FINALES VIP-TICKET & WHATSAPP-BESTELLUNG
+        // 6. PHASE 4: FINALES VIP-TICKET MIT PERSÖNLICHER BOTSCHAFT
         // ============================================================================
         function openFinalVipTicket() {
             audio.playTicketFanfare();
             phaseDeck.classList.add('hidden');
             phaseTicket.classList.remove('hidden');
-            syncWhatsAppUrl();
         }
-
-        // Toppings Chips umschalten
-        document.querySelectorAll('#toppings-selector .chip-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                audio.playTap();
-                const val = btn.dataset.item;
-                btn.classList.toggle('selected');
-                if (btn.classList.contains('selected')) {
-                    if (!appState.selectedToppings.includes(val)) {
-                        appState.selectedToppings.push(val);
-                    }
-                } else {
-                    appState.selectedToppings = appState.selectedToppings.filter(t => t !== val);
-                }
-                syncWhatsAppUrl();
-            });
-        });
-
-        // Termin Chips (Single-Select)
-        document.querySelectorAll('#date-selector .date-chip').forEach(btn => {
-            btn.addEventListener('click', () => {
-                audio.playTap();
-                document.querySelectorAll('#date-selector .date-chip').forEach(b => b.classList.remove('selected'));
-                btn.classList.add('selected');
-                appState.selectedDate = btn.dataset.date;
-                syncWhatsAppUrl();
-            });
-        });
-
-        function buildWhatsAppMessage() {
-            const favs = appState.selectedToppings.length > 0
-                ? appState.selectedToppings.join(', ')
-                : 'Alles ohni Limit!';
-
-            return `🍔🔥 ALL-ACCESS SMASH PASS IIGLÖST!\n\n` +
-                   `Hey! Ich löse miine Wiehnachts-Guetschiin für üsi XXL Smashburger Date Night ii:\n` +
-                   `• Wunschtermin: ${appState.selectedDate}\n` +
-                   `• Fleisch: All-you-can-smash Hackfleisch vom Metzger\n` +
-                   `• Miini Favorite: ${favs}\n` +
-                   `• Inklusive: Chefkoch-Assistänz & komplette Abwäsch dur dich 😎\n\n` +
-                   `Wenn gömer go ichaufe?`;
-        }
-
-        function syncWhatsAppUrl() {
-            const encoded = encodeURIComponent(buildWhatsAppMessage());
-            document.getElementById('whatsapp-share-btn').href = `https://wa.me/?text=${encoded}`;
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast-banner');
-            toast.textContent = msg;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2400);
-        }
-
-        function copyTextFallback(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-                showToast('Bstellig isch kopiert ✓');
-            } catch (e) {}
-            document.body.removeChild(ta);
-        }
-
-        document.getElementById('copy-order-btn').addEventListener('click', () => {
-            audio.playTap();
-            copyTextFallback(buildWhatsAppMessage());
-        });
-
-        document.getElementById('whatsapp-share-btn').addEventListener('click', () => {
-            audio.playTap();
-            copyTextFallback(buildWhatsAppMessage());
-        });
 
         // Reset-Link ganz unten: Rubbellos nochmal erleben
         document.getElementById('reset-all-btn').addEventListener('click', () => {
